@@ -82,7 +82,7 @@ $fc_activity_url = fc_get_page_url_by_slug('aktivitas');
                 <h2 class="fc-footer-heading"><?php esc_html_e('Butuh bantuan?', 'fresh-consultant'); ?></h2>
                 <ul class="fc-contact-list">
                     <li>
-                        <a class="fc-contact-item" href="tel:+622744221986">
+                        <a class="fc-contact-item" href="tel:+622744221986" data-contact-modal="phone">
                             <span class="fc-contact-icon" aria-hidden="true">
                                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
                                     <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
@@ -97,7 +97,7 @@ $fc_activity_url = fc_get_page_url_by_slug('aktivitas');
                         </a>
                     </li>
                     <li>
-                        <a class="fc-contact-item" href="mailto:fresh_consultant@yahoo.com">
+                        <a class="fc-contact-item" href="mailto:fresh_consultant@yahoo.com" data-contact-modal="email">
                             <span class="fc-contact-icon" aria-hidden="true">
                                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
                                     <path d="M21.2 8.4c.5.38.8.97.8 1.6v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V10a2 2 0 0 1 .8-1.6l8-6a2 2 0 0 1 2.4 0l8 6Z"></path>
@@ -139,6 +139,36 @@ $fc_activity_url = fc_get_page_url_by_slug('aktivitas');
     </div>
 </footer>
 <div id="fc-toast-root" class="fc-toast-root" aria-live="polite" aria-atomic="true"></div>
+<div id="fc-contact-modal" class="fc-modal-backdrop" hidden>
+    <div class="fc-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="fc-contact-modal-title">
+        <div class="fc-modal-header">
+            <span id="fc-contact-modal-icon" class="fc-modal-icon" aria-hidden="true"></span>
+            <button type="button" id="fc-contact-modal-close" class="fc-modal-close" aria-label="<?php esc_attr_e('Tutup dialog kontak', 'fresh-consultant'); ?>">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+        </div>
+        <h2 id="fc-contact-modal-title" class="fc-modal-title"><?php esc_html_e('Hubungi Fresh Consultant', 'fresh-consultant'); ?></h2>
+        <p id="fc-contact-modal-desc" class="fc-modal-desc">
+            <?php esc_html_e('Tim PT Fresh Galang Mandiri siap membantu informasi jadwal, sertifikasi, dan pendaftaran pelatihan.', 'fresh-consultant'); ?>
+        </p>
+        <div class="fc-modal-info-box">
+            <span id="fc-contact-modal-label" class="fc-modal-info-label"><?php esc_html_e('Telepon Kantor', 'fresh-consultant'); ?></span>
+            <p id="fc-contact-modal-value" class="fc-modal-info-value">(0274) 422-1986</p>
+            <p class="fc-modal-info-meta"><?php esc_html_e('Senin - Jumat, 08.00 - 17.00 WIB', 'fresh-consultant'); ?></p>
+        </div>
+        <div class="fc-modal-actions">
+            <button type="button" id="fc-contact-modal-copy" class="fc-btn fc-btn-primary">
+                <?php esc_html_e('Salin Nomor', 'fresh-consultant'); ?>
+            </button>
+            <a href="<?php echo esc_url($fc_contact_url); ?>" class="fc-btn fc-btn-outline">
+                <?php esc_html_e('Halaman Kontak', 'fresh-consultant'); ?>
+            </a>
+        </div>
+        <a id="fc-contact-modal-direct" class="fc-modal-direct-link" href="tel:+622744221986">
+            <?php esc_html_e('Buka langsung di aplikasi perangkat', 'fresh-consultant'); ?>
+        </a>
+    </div>
+</div>
 <script>
     (function () {
         var toggle = document.getElementById('fc-menu-toggle');
@@ -378,8 +408,164 @@ $fc_activity_url = fc_get_page_url_by_slug('aktivitas');
             });
         }
 
+        var contactModal = document.getElementById('fc-contact-modal');
+        var contactModalIcon = document.getElementById('fc-contact-modal-icon');
+        var contactModalTitle = document.getElementById('fc-contact-modal-title');
+        var contactModalLabel = document.getElementById('fc-contact-modal-label');
+        var contactModalValue = document.getElementById('fc-contact-modal-value');
+        var contactModalCopy = document.getElementById('fc-contact-modal-copy');
+        var contactModalDirect = document.getElementById('fc-contact-modal-direct');
+        var contactModalClose = document.getElementById('fc-contact-modal-close');
+        var activeContactConfig = null;
+        var lastContactTrigger = null;
+
+        var contactConfigs = {
+            phone: {
+                title: 'Hubungi via Telepon',
+                label: 'Telepon Kantor',
+                value: '(0274) 422-1986',
+                copyLabel: 'Salin Nomor',
+                copiedTitle: 'Nomor Telepon Disalin',
+                copiedMessage: 'Nomor (0274) 422-1986 berhasil disalin ke clipboard.',
+                directHref: 'tel:+622744221986',
+                directText: 'Panggil langsung melalui aplikasi telepon',
+                iconSvg: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path><path d="M14.05 2a9 9 0 0 1 8 7.94"></path><path d="M14.05 6A5 5 0 0 1 18 10"></path></svg>'
+            },
+            email: {
+                title: 'Hubungi via Email',
+                label: 'Alamat Email Resmi',
+                value: 'fresh_consultant@yahoo.com',
+                copyLabel: 'Salin Email',
+                copiedTitle: 'Alamat Email Disalin',
+                copiedMessage: 'Alamat fresh_consultant@yahoo.com berhasil disalin ke clipboard.',
+                directHref: 'mailto:fresh_consultant@yahoo.com',
+                directText: 'Tulis langsung melalui aplikasi email',
+                iconSvg: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21.2 8.4c.5.38.8.97.8 1.6v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V10a2 2 0 0 1 .8-1.6l8-6a2 2 0 0 1 2.4 0l8 6Z"></path><path d="m22 10-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 10"></path></svg>'
+            }
+        };
+
+        var copyTextSafe = function (text) {
+            if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+                return navigator.clipboard.writeText(text).catch(function () {
+                    var area = document.createElement('textarea');
+                    area.value = text;
+                    area.setAttribute('readonly', '');
+                    area.style.position = 'fixed';
+                    area.style.opacity = '0';
+                    document.body.appendChild(area);
+                    area.select();
+                    try {
+                        document.execCommand('copy');
+                    } catch (copyErr) {
+                    }
+                    document.body.removeChild(area);
+                });
+            }
+            var fallbackArea = document.createElement('textarea');
+            fallbackArea.value = text;
+            fallbackArea.setAttribute('readonly', '');
+            fallbackArea.style.position = 'fixed';
+            fallbackArea.style.opacity = '0';
+            document.body.appendChild(fallbackArea);
+            fallbackArea.select();
+            try {
+                document.execCommand('copy');
+            } catch (copyErr) {
+            }
+            document.body.removeChild(fallbackArea);
+            return Promise.resolve();
+        };
+
+        var closeContactModal = function () {
+            if (!contactModal || contactModal.hidden) {
+                return;
+            }
+            contactModal.classList.remove('is-open');
+            document.body.style.overflow = '';
+            setTimeout(function () {
+                contactModal.hidden = true;
+            }, 220);
+            if (lastContactTrigger && typeof lastContactTrigger.focus === 'function') {
+                lastContactTrigger.focus();
+            }
+        };
+
+        var openContactModal = function (type, triggerEl) {
+            var cfg = contactConfigs[type];
+            if (!contactModal || !cfg) {
+                return;
+            }
+            activeContactConfig = cfg;
+            lastContactTrigger = triggerEl || null;
+            if (contactModalIcon) {
+                contactModalIcon.innerHTML = cfg.iconSvg;
+            }
+            if (contactModalTitle) {
+                contactModalTitle.textContent = cfg.title;
+            }
+            if (contactModalLabel) {
+                contactModalLabel.textContent = cfg.label;
+            }
+            if (contactModalValue) {
+                contactModalValue.textContent = cfg.value;
+            }
+            if (contactModalCopy) {
+                contactModalCopy.textContent = cfg.copyLabel;
+            }
+            if (contactModalDirect) {
+                contactModalDirect.setAttribute('href', cfg.directHref);
+                contactModalDirect.textContent = cfg.directText;
+            }
+            contactModal.hidden = false;
+            document.body.style.overflow = 'hidden';
+            requestAnimationFrame(function () {
+                contactModal.classList.add('is-open');
+                if (contactModalCopy) {
+                    contactModalCopy.focus();
+                }
+            });
+        };
+
+        if (contactModal) {
+            document.querySelectorAll('[data-contact-modal]').forEach(function (triggerEl) {
+                triggerEl.addEventListener('click', function (event) {
+                    event.preventDefault();
+                    openContactModal(triggerEl.getAttribute('data-contact-modal'), triggerEl);
+                });
+            });
+
+            if (contactModalClose) {
+                contactModalClose.addEventListener('click', closeContactModal);
+            }
+
+            contactModal.addEventListener('click', function (event) {
+                if (event.target === contactModal) {
+                    closeContactModal();
+                }
+            });
+
+            if (contactModalCopy) {
+                contactModalCopy.addEventListener('click', function () {
+                    if (!activeContactConfig) {
+                        return;
+                    }
+                    var cfg = activeContactConfig;
+                    copyTextSafe(cfg.value).then(function () {
+                        closeContactModal();
+                        if (typeof window.fcShowToast === 'function') {
+                            window.fcShowToast('success', cfg.copiedTitle, cfg.copiedMessage);
+                        }
+                    });
+                });
+            }
+        }
+
         document.addEventListener('keydown', function (event) {
             if (event.key === 'Escape') {
+                if (contactModal && !contactModal.hidden) {
+                    closeContactModal();
+                    return;
+                }
                 if (submenu && !submenu.hidden) {
                     submenu.hidden = true;
                     if (dropBtn) {

@@ -30,11 +30,11 @@ get_header();
                     </li>
                     <li>
                         <strong><?php esc_html_e('Telepon', 'fresh-consultant'); ?></strong>
-                        <a href="tel:+622744221986">(0274) 422-1986</a>
+                        <a href="tel:+622744221986" data-contact-modal="phone">(0274) 422-1986</a>
                     </li>
                     <li>
                         <strong><?php esc_html_e('Email', 'fresh-consultant'); ?></strong>
-                        <a href="mailto:fresh_consultant@yahoo.com">fresh_consultant@yahoo.com</a>
+                        <a href="mailto:fresh_consultant@yahoo.com" data-contact-modal="email">fresh_consultant@yahoo.com</a>
                     </li>
                     <li>
                         <strong><?php esc_html_e('Jam Operasional', 'fresh-consultant'); ?></strong>
