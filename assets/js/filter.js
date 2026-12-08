@@ -180,9 +180,40 @@
     }
 
     [kategoriSelect, metodeSelect, sertifikasiSelect, lokasiSelect, orderbySelect].forEach(function (selectEl) {
-        if (selectEl) {
-            selectEl.addEventListener('change', resetPagesAndFetch);
+        if (!selectEl) {
+            return;
         }
+        var wrap = selectEl.closest('.fc-select-wrap');
+
+        selectEl.addEventListener('mousedown', function () {
+            if (wrap) {
+                wrap.classList.toggle('is-open');
+            }
+        });
+
+        selectEl.addEventListener('keydown', function (event) {
+            if (!wrap) {
+                return;
+            }
+            if (event.key === ' ' || event.key === 'Enter' || event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+                wrap.classList.add('is-open');
+            } else if (event.key === 'Escape') {
+                wrap.classList.remove('is-open');
+            }
+        });
+
+        selectEl.addEventListener('blur', function () {
+            if (wrap) {
+                wrap.classList.remove('is-open');
+            }
+        });
+
+        selectEl.addEventListener('change', function () {
+            if (wrap) {
+                wrap.classList.remove('is-open');
+            }
+            resetPagesAndFetch();
+        });
     });
 
     if (resetBtn) {

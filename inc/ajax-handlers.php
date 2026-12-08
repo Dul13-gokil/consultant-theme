@@ -136,7 +136,7 @@ function fc_render_section_pagination_html(int $current_page, int $max_pages, st
             data-page="<?php echo esc_attr((string) max(1, $current_page - 1)); ?>"
             <?php disabled($current_page <= 1); ?>
             aria-label="<?php esc_attr_e('Halaman sebelumnya', 'fresh-consultant'); ?>"
-        >&lsaquo;</button>
+        ><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg></button>
         <?php for ($page = 1; $page <= $max_pages; $page++) : ?>
             <button
                 type="button"
@@ -153,7 +153,7 @@ function fc_render_section_pagination_html(int $current_page, int $max_pages, st
             data-page="<?php echo esc_attr((string) min($max_pages, $current_page + 1)); ?>"
             <?php disabled($current_page >= $max_pages); ?>
             aria-label="<?php esc_attr_e('Halaman berikutnya', 'fresh-consultant'); ?>"
-        >&rsaquo;</button>
+        ><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
     </nav>
     <?php
     return (string) ob_get_clean();

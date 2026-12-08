@@ -114,16 +114,20 @@ $fc_registration_url = fc_get_registration_page_url();
                 <?php echo esc_html(sprintf(__('Copyright %s. PT FRESH GALANG MANDIRI', 'fresh-consultant'), date('Y'))); ?>
             </p>
             <div class="fc-social-row" aria-label="<?php esc_attr_e('Media Sosial', 'fresh-consultant'); ?>">
-                <a class="fc-social-btn" href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">in</a>
-                <a class="fc-social-btn" href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1"></circle></svg>
+                <a class="fc-social-btn" href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.94 8.5H3.56V19.5H6.94V8.5ZM5.25 3.5A1.97 1.97 0 1 0 5.25 7.44A1.97 1.97 0 1 0 5.25 3.5ZM20.44 13.02C20.44 9.88 18.76 8.22 16.22 8.22C14.37 8.22 13.42 9.24 12.92 9.98V8.5H9.56C9.6 9.48 9.56 19.5 9.56 19.5H12.92V13.36C12.92 13.02 12.95 12.69 13.05 12.45C13.32 11.79 13.92 11.1 14.95 11.1C16.28 11.1 17.06 12.1 17.06 13.6V19.5H20.44V13.02Z"></path></svg>
                 </a>
-                <a class="fc-social-btn" href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook">f</a>
+                <a class="fc-social-btn" href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.75 2H16.25C19.43 2 22 4.57 22 7.75V16.25C22 19.43 19.43 22 16.25 22H7.75C4.57 22 2 19.43 2 16.25V7.75C2 4.57 4.57 2 7.75 2ZM12 7A5 5 0 1 0 12 17A5 5 0 1 0 12 7ZM12 9A3 3 0 1 1 12 15A3 3 0 1 1 12 9ZM17.5 5.25A1.25 1.25 0 1 0 17.5 7.75A1.25 1.25 0 1 0 17.5 5.25Z"></path></svg>
+                </a>
+                <a class="fc-social-btn" href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 13.5H16.5L17.5 9.5H14V7.5C14 6.47 14 5.5 16 5.5H17.5V2.14C17.17 2.1 15.94 2 14.64 2C11.93 2 10 3.66 10 6.7V9.5H7V13.5H10V22H14V13.5Z"></path></svg>
+                </a>
                 <a class="fc-social-btn" href="https://youtube.com" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="9.5 7.5 16.5 12 9.5 16.5 9.5 7.5"></polygon></svg>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19A2.51 2.51 0 0 0 19.81 5.42C18.25 5 12 5 12 5C12 5 5.75 5 4.19 5.42A2.51 2.51 0 0 0 2.42 7.19C2 8.75 2 12 2 12C2 12 2 15.25 2.42 16.81A2.51 2.51 0 0 0 4.19 18.58C5.75 19 12 19 12 19C12 19 18.25 19 19.81 18.58A2.51 2.51 0 0 0 21.58 16.81C22 15.25 22 12 22 12C22 12 22 8.75 21.58 7.19ZM10 15.02V8.98L15.23 12L10 15.02Z"></path></svg>
                 </a>
                 <a class="fc-social-btn" href="https://tiktok.com" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"></path></svg>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69A4.83 4.83 0 0 1 15.82 3V2H12.37V15.67A2.89 2.89 0 1 1 9.5 12.78C9.8 12.78 10.09 12.83 10.36 12.92V9.39A6.34 6.34 0 1 0 15.82 15.67V8.73A8.16 8.16 0 0 0 20.59 10.26V6.82C20.25 6.82 19.91 6.77 19.59 6.69Z"></path></svg>
                 </a>
             </div>
         </div>
@@ -155,6 +159,15 @@ $fc_registration_url = fc_get_registration_page_url();
                     dropBtn.setAttribute('aria-expanded', 'false');
                 }
             });
+        }
+
+        var overlayHeader = document.querySelector('.fc-header-overlay');
+        if (overlayHeader) {
+            var updateHeaderScroll = function () {
+                overlayHeader.classList.toggle('is-scrolled', window.scrollY > 36);
+            };
+            updateHeaderScroll();
+            window.addEventListener('scroll', updateHeaderScroll, { passive: true });
         }
 
         document.addEventListener('keydown', function (event) {

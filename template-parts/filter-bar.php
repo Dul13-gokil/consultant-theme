@@ -8,6 +8,7 @@ $fc_kategories = get_terms(['taxonomy' => 'kategori_pelatihan', 'hide_empty' => 
 $fc_metodes    = get_terms(['taxonomy' => 'metode_pelatihan', 'hide_empty' => false]);
 $fc_sertifs    = get_terms(['taxonomy' => 'jenis_sertifikasi', 'hide_empty' => false]);
 $fc_lokasis    = get_terms(['taxonomy' => 'lokasi_pelatihan', 'hide_empty' => false]);
+$fc_chevron    = '<svg class="fc-select-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>';
 ?>
 <section id="katalog-pelatihan" class="fc-filter-section" aria-label="<?php esc_attr_e('Pencarian dan Filter Pelatihan', 'fresh-consultant'); ?>">
     <div class="fc-container">
@@ -44,6 +45,7 @@ $fc_lokasis    = get_terms(['taxonomy' => 'lokasi_pelatihan', 'hide_empty' => fa
                             <?php endforeach; ?>
                         <?php endif; ?>
                     </select>
+                    <?php echo $fc_chevron; ?>
                 </div>
 
                 <div class="fc-select-wrap">
@@ -56,6 +58,7 @@ $fc_lokasis    = get_terms(['taxonomy' => 'lokasi_pelatihan', 'hide_empty' => fa
                             <?php endforeach; ?>
                         <?php endif; ?>
                     </select>
+                    <?php echo $fc_chevron; ?>
                 </div>
 
                 <div class="fc-select-wrap">
@@ -68,6 +71,7 @@ $fc_lokasis    = get_terms(['taxonomy' => 'lokasi_pelatihan', 'hide_empty' => fa
                             <?php endforeach; ?>
                         <?php endif; ?>
                     </select>
+                    <?php echo $fc_chevron; ?>
                 </div>
 
                 <div class="fc-select-wrap">
@@ -80,6 +84,7 @@ $fc_lokasis    = get_terms(['taxonomy' => 'lokasi_pelatihan', 'hide_empty' => fa
                             <?php endforeach; ?>
                         <?php endif; ?>
                     </select>
+                    <?php echo $fc_chevron; ?>
                 </div>
 
                 <div class="fc-select-wrap">
@@ -91,6 +96,7 @@ $fc_lokasis    = get_terms(['taxonomy' => 'lokasi_pelatihan', 'hide_empty' => fa
                         <option value="judul_desc"><?php esc_html_e('Judul Z - A', 'fresh-consultant'); ?></option>
                         <option value="terlama"><?php esc_html_e('Terlama', 'fresh-consultant'); ?></option>
                     </select>
+                    <?php echo $fc_chevron; ?>
                 </div>
 
                 <button type="button" id="fc-filter-reset" class="fc-btn fc-btn-ghost" hidden>
