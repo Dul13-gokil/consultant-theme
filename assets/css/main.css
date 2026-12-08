@@ -296,7 +296,17 @@ body.admin-bar .fc-detail-sidebar {
     }
 
     body.admin-bar .fc-anchor-tabs {
-        top: 118px;
+        top: 122px;
+    }
+}
+
+@media (max-width: 600px) {
+    body.admin-bar .fc-header:not(.fc-header-overlay) {
+        top: 0;
+    }
+
+    body.admin-bar .fc-anchor-tabs {
+        top: 76px;
     }
 }
 

@@ -161,22 +161,27 @@ $fc_registration_url = fc_get_registration_page_url();
             });
         }
 
-        var overlayHeader = document.querySelector('.fc-header-overlay');
+        var siteHeader = document.querySelector('.fc-header');
+        var anchorTabs = document.querySelector('.fc-anchor-tabs');
         var adminBar = document.getElementById('wpadminbar');
         var updateHeaderPosition = function () {
-            if (!overlayHeader) {
+            if (!siteHeader) {
                 return;
             }
-            overlayHeader.classList.toggle('is-scrolled', window.scrollY > 36);
+            if (siteHeader.classList.contains('fc-header-overlay')) {
+                siteHeader.classList.toggle('is-scrolled', window.scrollY > 36);
+            }
+            var topOffset = 0;
             if (adminBar) {
                 var barRect = adminBar.getBoundingClientRect();
-                var topOffset = Math.max(0, Math.round(barRect.bottom));
-                overlayHeader.style.top = topOffset + 'px';
-            } else {
-                overlayHeader.style.top = '0px';
+                topOffset = Math.max(0, Math.round(barRect.bottom));
+            }
+            siteHeader.style.top = topOffset + 'px';
+            if (anchorTabs) {
+                anchorTabs.style.top = (topOffset + siteHeader.offsetHeight) + 'px';
             }
         };
-        if (overlayHeader) {
+        if (siteHeader) {
             updateHeaderPosition();
             window.addEventListener('scroll', updateHeaderPosition, { passive: true });
             window.addEventListener('resize', updateHeaderPosition, { passive: true });
