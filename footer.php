@@ -187,8 +187,12 @@ $fc_registration_url = fc_get_registration_page_url();
             if (!searchField) {
                 return false;
             }
-            var searchWrap = searchField.closest('.fc-search-row') || searchField;
-            searchWrap.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            var filterSection = document.getElementById('katalog-pelatihan') || searchField;
+            var headerEl = document.querySelector('.fc-header');
+            var headerHeight = headerEl ? headerEl.offsetHeight : 82;
+            var adminOffset = adminBar ? Math.max(0, Math.round(adminBar.getBoundingClientRect().bottom)) : 0;
+            var targetTop = filterSection.getBoundingClientRect().top + window.scrollY - headerHeight - adminOffset;
+            window.scrollTo({ top: Math.max(0, targetTop), behavior: 'smooth' });
             setTimeout(function () {
                 searchField.focus({ preventScroll: true });
             }, 350);
