@@ -7,23 +7,22 @@
     }
 
     var searchInput = document.getElementById('fc-filter-search');
-    var kategoriSelect = document.getElementById('fc-filter-kategori');
-    var metodeSelect = document.getElementById('fc-filter-metode');
-    var sertifikasiSelect = document.getElementById('fc-filter-sertifikasi');
-    var lokasiSelect = document.getElementById('fc-filter-lokasi');
-    var orderbySelect = document.getElementById('fc-filter-orderby');
+    var kategoriInput = document.getElementById('fc-filter-kategori');
+    var metodeInput = document.getElementById('fc-filter-metode');
+    var sertifikasiInput = document.getElementById('fc-filter-sertifikasi');
+    var lokasiInput = document.getElementById('fc-filter-lokasi');
+    var orderbyInput = document.getElementById('fc-filter-orderby');
     var resetBtn = document.getElementById('fc-filter-reset');
     var statusEl = document.getElementById('fc-filter-status');
+    var dropdowns = Array.prototype.slice.call(form.querySelectorAll('.fc-dropdown'));
 
     var sectionSertifikasi = document.getElementById('section-sertifikasi');
     var gridSertifikasi = document.getElementById('fc-grid-sertifikasi');
     var paginationSertifikasi = document.getElementById('fc-pagination-sertifikasi');
-    var countSertifikasi = document.getElementById('fc-count-sertifikasi');
 
     var sectionNonSertifikasi = document.getElementById('section-non-sertifikasi');
     var gridNonSertifikasi = document.getElementById('fc-grid-non-sertifikasi');
     var paginationNonSertifikasi = document.getElementById('fc-pagination-non-sertifikasi');
-    var countNonSertifikasi = document.getElementById('fc-count-non-sertifikasi');
 
     var state = {
         pagedSertifikasi: 1,
@@ -32,14 +31,100 @@
         controller: null
     };
 
+    function closeAllDropdowns(exceptEl) {
+        dropdowns.forEach(function (dd) {
+            if (dd === exceptEl) {
+                return;
+            }
+            var trigger = dd.querySelector('.fc-dropdown-trigger');
+            var menu = dd.querySelector('.fc-dropdown-menu');
+            dd.classList.remove('is-open');
+            if (trigger) {
+                trigger.setAttribute('aria-expanded', 'false');
+            }
+            if (menu) {
+                menu.hidden = true;
+            }
+        });
+    }
+
+    function setDropdownSelection(dd, value, displayLabel) {
+        var input = dd.querySelector('input[type="hidden"]');
+        var labelEl = dd.querySelector('.fc-dropdown-label');
+        var defaultVal = dd.getAttribute('data-default-value') || '';
+        var defaultLabel = dd.getAttribute('data-default-label') || '';
+
+        if (input) {
+            input.value = value;
+        }
+        if (labelEl) {
+            labelEl.textContent = displayLabel || defaultLabel;
+        }
+
+        dd.classList.toggle('has-value', value !== defaultVal);
+
+        dd.querySelectorAll('.fc-dropdown-option').forEach(function (optBtn) {
+            var isMatch = (optBtn.getAttribute('data-value') || '') === value;
+            optBtn.classList.toggle('is-selected', isMatch);
+            optBtn.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+        });
+    }
+
+    dropdowns.forEach(function (dd) {
+        var trigger = dd.querySelector('.fc-dropdown-trigger');
+        var menu = dd.querySelector('.fc-dropdown-menu');
+        if (!trigger || !menu) {
+            return;
+        }
+
+        trigger.addEventListener('click', function (event) {
+            event.stopPropagation();
+            var willOpen = menu.hidden;
+            closeAllDropdowns(dd);
+            menu.hidden = !willOpen;
+            dd.classList.toggle('is-open', willOpen);
+            trigger.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+        });
+
+        menu.addEventListener('click', function (event) {
+            var optBtn = event.target.closest('.fc-dropdown-option');
+            if (!optBtn) {
+                return;
+            }
+            var val = optBtn.getAttribute('data-value') || '';
+            var lbl = optBtn.getAttribute('data-label') || '';
+            setDropdownSelection(dd, val, lbl);
+            closeAllDropdowns(null);
+            trigger.focus();
+            resetPagesAndFetch();
+        });
+
+        dd.addEventListener('keydown', function (event) {
+            var opts = Array.prototype.slice.call(menu.querySelectorAll('.fc-dropdown-option'));
+            if (event.key === 'Escape' && !menu.hidden) {
+                closeAllDropdowns(null);
+                trigger.focus();
+            } else if ((event.key === 'ArrowDown' || event.key === 'ArrowUp') && !menu.hidden && opts.length > 0) {
+                event.preventDefault();
+                var idx = opts.indexOf(document.activeElement);
+                var nextIdx = event.key === 'ArrowDown' ? (idx + 1) % opts.length : (idx - 1 + opts.length) % opts.length;
+                opts[nextIdx].focus();
+            }
+        });
+    });
+
+    document.addEventListener('click', function () {
+        closeAllDropdowns(null);
+    });
+
     function hasActiveFilters() {
         return Boolean(
             (searchInput && searchInput.value.trim() !== '') ||
-            (kategoriSelect && kategoriSelect.value !== '') ||
-            (metodeSelect && metodeSelect.value !== '') ||
-            (sertifikasiSelect && sertifikasiSelect.value !== '') ||
-            (lokasiSelect && lokasiSelect.value !== '') ||
-            (orderbySelect && orderbySelect.value !== 'terbaru')
+            (kategoriInput && kategoriInput.value !== '') ||
+            (metodeInput && metodeInput.value !== '') ||
+            (sertifikasiInput && sertifikasiInput.value !== '') ||
+            (lokasiInput && lokasiInput.value !== '') ||
+            (orderbyInput && orderbyInput.value !== 'terbaru')
         );
     }
 
@@ -76,7 +161,7 @@
         statusEl.hidden = false;
     }
 
-    function applySectionData(sectionEl, gridEl, paginationEl, countEl, data) {
+    function applySectionData(sectionEl, gridEl, paginationEl, data) {
         if (!sectionEl || !gridEl || !paginationEl || !data) {
             return;
         }
@@ -86,9 +171,6 @@
         }
         gridEl.innerHTML = data.html;
         paginationEl.innerHTML = data.pagination;
-        if (countEl) {
-            countEl.textContent = String(data.found_posts) + ' Program';
-        }
     }
 
     function fetchPelatihan(scrollTarget) {
@@ -104,11 +186,11 @@
         body.append('action', fcAjax.filterAction);
         body.append('nonce', fcAjax.nonce);
         body.append('search', searchInput ? searchInput.value.trim() : '');
-        body.append('kategori', kategoriSelect ? kategoriSelect.value : '');
-        body.append('metode', metodeSelect ? metodeSelect.value : '');
-        body.append('sertifikasi', sertifikasiSelect ? sertifikasiSelect.value : '');
-        body.append('lokasi', lokasiSelect ? lokasiSelect.value : '');
-        body.append('orderby', orderbySelect ? orderbySelect.value : 'terbaru');
+        body.append('kategori', kategoriInput ? kategoriInput.value : '');
+        body.append('metode', metodeInput ? metodeInput.value : '');
+        body.append('sertifikasi', sertifikasiInput ? sertifikasiInput.value : '');
+        body.append('lokasi', lokasiInput ? lokasiInput.value : '');
+        body.append('orderby', orderbyInput ? orderbyInput.value : 'terbaru');
         body.append('paged_sertifikasi', String(state.pagedSertifikasi));
         body.append('paged_non_sertifikasi', String(state.pagedNonSertifikasi));
 
@@ -135,14 +217,12 @@
                     sectionSertifikasi,
                     gridSertifikasi,
                     paginationSertifikasi,
-                    countSertifikasi,
                     payload.data.sertifikasi
                 );
                 applySectionData(
                     sectionNonSertifikasi,
                     gridNonSertifikasi,
                     paginationNonSertifikasi,
-                    countNonSertifikasi,
                     payload.data.non_sertifikasi
                 );
 
@@ -179,46 +259,16 @@
         });
     }
 
-    [kategoriSelect, metodeSelect, sertifikasiSelect, lokasiSelect, orderbySelect].forEach(function (selectEl) {
-        if (!selectEl) {
-            return;
-        }
-        var wrap = selectEl.closest('.fc-select-wrap');
-
-        selectEl.addEventListener('mousedown', function () {
-            if (wrap) {
-                wrap.classList.toggle('is-open');
-            }
-        });
-
-        selectEl.addEventListener('keydown', function (event) {
-            if (!wrap) {
-                return;
-            }
-            if (event.key === ' ' || event.key === 'Enter' || event.key === 'ArrowDown' || event.key === 'ArrowUp') {
-                wrap.classList.add('is-open');
-            } else if (event.key === 'Escape') {
-                wrap.classList.remove('is-open');
-            }
-        });
-
-        selectEl.addEventListener('blur', function () {
-            if (wrap) {
-                wrap.classList.remove('is-open');
-            }
-        });
-
-        selectEl.addEventListener('change', function () {
-            if (wrap) {
-                wrap.classList.remove('is-open');
-            }
-            resetPagesAndFetch();
-        });
-    });
-
     if (resetBtn) {
         resetBtn.addEventListener('click', function () {
-            form.reset();
+            if (searchInput) {
+                searchInput.value = '';
+            }
+            dropdowns.forEach(function (dd) {
+                var defaultVal = dd.getAttribute('data-default-value') || '';
+                var defaultLabel = dd.getAttribute('data-default-label') || '';
+                setDropdownSelection(dd, defaultVal, defaultLabel);
+            });
             resetPagesAndFetch();
         });
     }

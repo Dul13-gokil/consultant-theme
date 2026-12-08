@@ -162,12 +162,24 @@ $fc_registration_url = fc_get_registration_page_url();
         }
 
         var overlayHeader = document.querySelector('.fc-header-overlay');
+        var adminBar = document.getElementById('wpadminbar');
+        var updateHeaderPosition = function () {
+            if (!overlayHeader) {
+                return;
+            }
+            overlayHeader.classList.toggle('is-scrolled', window.scrollY > 36);
+            if (adminBar) {
+                var barRect = adminBar.getBoundingClientRect();
+                var topOffset = Math.max(0, Math.round(barRect.bottom));
+                overlayHeader.style.top = topOffset + 'px';
+            } else {
+                overlayHeader.style.top = '0px';
+            }
+        };
         if (overlayHeader) {
-            var updateHeaderScroll = function () {
-                overlayHeader.classList.toggle('is-scrolled', window.scrollY > 36);
-            };
-            updateHeaderScroll();
-            window.addEventListener('scroll', updateHeaderScroll, { passive: true });
+            updateHeaderPosition();
+            window.addEventListener('scroll', updateHeaderPosition, { passive: true });
+            window.addEventListener('resize', updateHeaderPosition, { passive: true });
         }
 
         document.addEventListener('keydown', function (event) {

@@ -27,6 +27,117 @@
 
     var currentStep = 1;
 
+    var judulInput = document.getElementById('fc_ms_judul_pelatihan');
+    var judulMenu = document.getElementById('fc-judul-suggestions');
+    if (judulInput && judulMenu) {
+        var judulOptions = Array.prototype.slice.call(judulMenu.querySelectorAll('.fc-autocomplete-option'));
+
+        var closeJudulMenu = function () {
+            judulMenu.hidden = true;
+            judulInput.setAttribute('aria-expanded', 'false');
+        };
+
+        var filterJudulMenu = function () {
+            var q = judulInput.value.trim().toLowerCase();
+            var visibleCount = 0;
+            judulOptions.forEach(function (optBtn) {
+                var val = (optBtn.getAttribute('data-value') || '').toLowerCase();
+                var matches = q === '' || val.indexOf(q) !== -1;
+                optBtn.parentElement.hidden = !matches;
+                if (matches) {
+                    visibleCount++;
+                }
+            });
+            var shouldOpen = visibleCount > 0;
+            judulMenu.hidden = !shouldOpen;
+            judulInput.setAttribute('aria-expanded', shouldOpen ? 'true' : 'false');
+        };
+
+        judulInput.addEventListener('focus', filterJudulMenu);
+        judulInput.addEventListener('input', filterJudulMenu);
+
+        judulMenu.addEventListener('mousedown', function (event) {
+            event.preventDefault();
+        });
+
+        judulMenu.addEventListener('click', function (event) {
+            var optBtn = event.target.closest('.fc-autocomplete-option');
+            if (!optBtn) {
+                return;
+            }
+            judulInput.value = optBtn.getAttribute('data-value') || '';
+            closeJudulMenu();
+            judulInput.focus();
+        });
+
+        judulInput.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape') {
+                closeJudulMenu();
+            }
+        });
+
+        document.addEventListener('click', function (event) {
+            if (!event.target.closest('.fc-autocomplete-wrap')) {
+                closeJudulMenu();
+            }
+        });
+    }
+
+    var sumberDropdown = document.getElementById('fc-ms-sumber-dropdown');
+    if (sumberDropdown) {
+        var sumberTrigger = sumberDropdown.querySelector('.fc-dropdown-trigger');
+        var sumberMenu = sumberDropdown.querySelector('.fc-dropdown-menu');
+        var sumberInput = document.getElementById('fc_ms_sumber_info');
+        var sumberLabel = sumberDropdown.querySelector('.fc-dropdown-label');
+
+        if (sumberTrigger && sumberMenu) {
+            var closeSumber = function () {
+                sumberMenu.hidden = true;
+                sumberDropdown.classList.remove('is-open');
+                sumberTrigger.setAttribute('aria-expanded', 'false');
+            };
+
+            sumberTrigger.addEventListener('click', function (event) {
+                event.stopPropagation();
+                var willOpen = sumberMenu.hidden;
+                sumberMenu.hidden = !willOpen;
+                sumberDropdown.classList.toggle('is-open', willOpen);
+                sumberTrigger.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+            });
+
+            sumberMenu.addEventListener('click', function (event) {
+                var optBtn = event.target.closest('.fc-dropdown-option');
+                if (!optBtn) {
+                    return;
+                }
+                var val = optBtn.getAttribute('data-value') || '';
+                var lbl = optBtn.getAttribute('data-label') || '';
+                if (sumberInput) {
+                    sumberInput.value = val;
+                }
+                if (sumberLabel) {
+                    sumberLabel.textContent = lbl;
+                }
+                sumberDropdown.classList.toggle('has-value', val !== '');
+                sumberMenu.querySelectorAll('.fc-dropdown-option').forEach(function (el) {
+                    var isMatch = el === optBtn;
+                    el.classList.toggle('is-selected', isMatch);
+                    el.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+                });
+                closeSumber();
+                sumberTrigger.focus();
+            });
+
+            document.addEventListener('click', closeSumber);
+            sumberDropdown.addEventListener('keydown', function (event) {
+                if (event.key === 'Escape') {
+                    closeSumber();
+                    sumberTrigger.focus();
+                }
+            });
+        }
+    }
+
     function clearErrors(scope) {
         var root = scope || form;
         root.querySelectorAll('.fc-field-error').forEach(function (el) {

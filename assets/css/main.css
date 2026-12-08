@@ -306,13 +306,13 @@ body.admin-bar .fc-detail-sidebar {
 
 .fc-submenu {
     list-style: none;
-    margin: 4px 0 0;
-    padding: 8px;
-    background-color: var(--fc-surface);
-    border: 1px solid var(--fc-border-soft);
-    border-radius: var(--fc-radius-md);
-    box-shadow: var(--fc-shadow-elevated);
-    min-width: 220px;
+    margin: 4px 0 8px;
+    padding: 6px;
+    background-color: #F1F5F9;
+    border: 0;
+    border-radius: 12px;
+    box-shadow: none;
+    min-width: 230px;
     z-index: 120;
 }
 
@@ -323,17 +323,18 @@ body.admin-bar .fc-detail-sidebar {
 .fc-submenu a {
     display: flex;
     align-items: center;
-    min-height: 40px;
-    padding: 8px 12px;
-    border-radius: var(--fc-radius-sm);
+    min-height: 42px;
+    padding: 8px 14px;
+    border-radius: 9px;
     color: var(--fc-ink);
     text-decoration: none;
     font-size: 0.9rem;
     font-weight: 500;
+    transition: background-color 0.15s ease, color 0.15s ease;
 }
 
 .fc-submenu a:hover {
-    background-color: var(--fc-blue-soft);
+    background-color: #FFFFFF;
     color: var(--fc-blue);
 }
 
@@ -375,8 +376,8 @@ body.admin-bar .fc-detail-sidebar {
 }
 
 .fc-header-overlay .fc-menu-toggle {
-    background-color: rgba(0, 13, 39, 0.65);
-    border-color: rgba(255, 255, 255, 0.35);
+    background-color: transparent;
+    border: 0;
     color: #FFFFFF;
 }
 
@@ -388,28 +389,27 @@ body.admin-bar .fc-detail-sidebar {
 .fc-menu-toggle {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-    min-height: 44px;
-    padding: 8px 14px;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
     border-radius: var(--fc-radius-sm);
-    border: 1px solid var(--fc-border);
-    background-color: var(--fc-surface);
+    border: 0;
+    background-color: transparent;
     color: var(--fc-ink);
     font-family: inherit;
-    font-size: 0.875rem;
-    font-weight: 600;
 }
 
 .fc-menu-toggle-icon {
     display: flex;
     flex-direction: column;
-    gap: 4px;
-    width: 18px;
+    gap: 5px;
+    width: 24px;
 }
 
 .fc-menu-toggle-icon span {
     display: block;
-    height: 2px;
+    height: 2.5px;
     width: 100%;
     background-color: currentColor;
     border-radius: 2px;
@@ -525,47 +525,180 @@ body.admin-bar .fc-detail-sidebar {
     gap: 10px;
 }
 
-.fc-select-wrap {
+.fc-dropdown {
     position: relative;
     min-width: 0;
-    display: inline-flex;
-    align-items: center;
 }
 
-.fc-select {
+.fc-dropdown-full {
+    width: 100%;
+}
+
+.fc-dropdown-trigger {
     width: 100%;
     min-height: 44px;
-    padding: 8px 40px 8px 18px;
+    padding: 8px 18px;
     border: 1px solid #E2E8F0;
     border-radius: var(--fc-radius-pill);
+    background-color: var(--fc-surface);
+    color: var(--fc-ink-body);
     font-family: inherit;
     font-size: 0.875rem;
     font-weight: 500;
-    color: var(--fc-ink-body);
-    background-color: var(--fc-surface);
-    appearance: none;
-    -webkit-appearance: none;
-    -moz-appearance: none;
-    transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
 }
 
-.fc-select:hover,
-.fc-select-wrap.is-open .fc-select {
+.fc-dropdown-trigger-input {
+    font-size: 0.9rem;
+    padding: 10px 16px;
+}
+
+.fc-dropdown-trigger:hover,
+.fc-dropdown.is-open .fc-dropdown-trigger {
     border-color: var(--fc-blue);
+    color: var(--fc-ink);
 }
 
-.fc-select-chevron {
-    position: absolute;
-    right: 16px;
-    top: 50%;
-    transform: translateY(-50%);
+.fc-dropdown.has-value .fc-dropdown-trigger {
+    border-color: #93C5FD;
+    background-color: var(--fc-blue-soft);
+    color: var(--fc-blue);
+    font-weight: 600;
+}
+
+.fc-dropdown-full.has-value .fc-dropdown-trigger {
+    background-color: var(--fc-surface);
+    color: var(--fc-ink);
+    font-weight: 500;
+    border-color: #CBD5E1;
+}
+
+.fc-dropdown-label {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.fc-dropdown-chevron {
+    flex-shrink: 0;
     color: var(--fc-ink-muted);
-    pointer-events: none;
     transition: transform 0.2s ease, color 0.16s ease;
 }
 
-.fc-select-wrap.is-open .fc-select-chevron {
-    transform: translateY(-50%) rotate(180deg);
+.fc-dropdown.is-open .fc-dropdown-chevron {
+    transform: rotate(180deg);
+    color: var(--fc-blue);
+}
+
+.fc-dropdown-menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    min-width: 100%;
+    width: max-content;
+    max-width: min(320px, calc(100vw - 32px));
+    max-height: 280px;
+    overflow-y: auto;
+    list-style: none;
+    margin: 0;
+    padding: 8px;
+    border: 0;
+    border-radius: 14px;
+    background-color: var(--fc-surface);
+    box-shadow: 0 14px 36px rgba(0, 13, 39, 0.14);
+    z-index: 95;
+}
+
+.fc-dropdown-full .fc-dropdown-menu {
+    width: 100%;
+    max-width: 100%;
+}
+
+.fc-dropdown-option {
+    width: 100%;
+    min-height: 40px;
+    padding: 8px 12px;
+    border: 0;
+    border-radius: 9px;
+    background-color: transparent;
+    color: var(--fc-ink-body);
+    font-family: inherit;
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.fc-dropdown-option:hover,
+.fc-dropdown-option:focus-visible {
+    background-color: #F8FAFC;
+    color: var(--fc-ink);
+}
+
+.fc-dropdown-option.is-selected {
+    background-color: var(--fc-blue-soft);
+    color: var(--fc-blue);
+    font-weight: 600;
+}
+
+.fc-option-check {
+    flex-shrink: 0;
+    opacity: 0;
+    color: var(--fc-blue);
+}
+
+.fc-dropdown-option.is-selected .fc-option-check {
+    opacity: 1;
+}
+
+.fc-autocomplete-wrap {
+    position: relative;
+}
+
+.fc-autocomplete-menu {
+    position: absolute;
+    top: calc(100% - 14px);
+    left: 0;
+    right: 0;
+    max-height: 240px;
+    overflow-y: auto;
+    list-style: none;
+    margin: 0;
+    padding: 6px;
+    border: 0;
+    border-radius: 14px;
+    background-color: var(--fc-surface);
+    box-shadow: 0 14px 36px rgba(0, 13, 39, 0.14);
+    z-index: 95;
+}
+
+.fc-autocomplete-option {
+    width: 100%;
+    padding: 10px 12px;
+    border: 0;
+    border-radius: 9px;
+    background-color: transparent;
+    color: var(--fc-ink);
+    font-family: inherit;
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.4;
+    text-align: left;
+    display: block;
+    transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.fc-autocomplete-option:hover,
+.fc-autocomplete-option:focus-visible {
+    background-color: var(--fc-blue-soft);
     color: var(--fc-blue);
 }
 
@@ -1209,7 +1342,7 @@ body.admin-bar .fc-detail-sidebar {
     grid-template-columns: minmax(0, 1fr);
     background-color: var(--fc-surface);
     border-radius: 18px;
-    overflow: hidden;
+    overflow: visible;
     box-shadow: var(--fc-shadow-elevated);
 }
 
@@ -1219,6 +1352,8 @@ body.admin-bar .fc-detail-sidebar {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    border-radius: 18px 18px 0 0;
+    overflow: hidden;
 }
 
 .fc-register-aside-copy {
@@ -1627,8 +1762,19 @@ body.admin-bar .fc-detail-sidebar {
 
     .fc-submenu {
         position: absolute;
-        top: calc(100% + 4px);
+        top: calc(100% + 8px);
         left: 0;
+        margin: 0;
+        padding: 8px;
+        background-color: #FFFFFF;
+        border: 0;
+        border-radius: 14px;
+        box-shadow: 0 14px 36px rgba(0, 13, 39, 0.14);
+    }
+
+    .fc-submenu a:hover {
+        background-color: var(--fc-blue-soft);
+        color: var(--fc-blue);
     }
 
     .fc-header-actions {
@@ -1656,14 +1802,17 @@ body.admin-bar .fc-detail-sidebar {
         gap: 12px;
     }
 
-    .fc-select-wrap {
+    .fc-dropdown {
         flex: 0 0 auto;
     }
 
-    .fc-select {
+    .fc-dropdown-trigger {
         width: auto;
         min-width: 118px;
-        padding: 8px 40px 8px 18px;
+    }
+
+    .fc-dropdown-full .fc-dropdown-trigger {
+        width: 100%;
     }
 
     .fc-card-grid {
@@ -1693,6 +1842,10 @@ body.admin-bar .fc-detail-sidebar {
 
     .fc-register-shell {
         grid-template-columns: 360px minmax(0, 1fr);
+    }
+
+    .fc-register-aside {
+        border-radius: 18px 0 0 18px;
     }
 
     .fc-register-body {

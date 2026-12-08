@@ -66,7 +66,7 @@ $fc_register_img = file_exists(FC_THEME_DIR . '/assets/images/register-engineer.
                             <legend class="fc-step-heading"><?php esc_html_e('Informasi Pelatihan', 'fresh-consultant'); ?></legend>
 
                             <div class="fc-field-grid">
-                                <div class="fc-field">
+                                <div class="fc-field fc-autocomplete-wrap">
                                     <label for="fc_ms_judul_pelatihan" class="fc-label">
                                         <?php esc_html_e('Judul Pelatihan', 'fresh-consultant'); ?> <span class="fc-required" aria-hidden="true">*</span>
                                     </label>
@@ -74,17 +74,25 @@ $fc_register_img = file_exists(FC_THEME_DIR . '/assets/images/register-engineer.
                                         type="text"
                                         id="fc_ms_judul_pelatihan"
                                         name="judul_pelatihan"
-                                        list="fc-pelatihan-options"
                                         class="fc-input"
                                         value="<?php echo esc_attr($fc_prefill_title); ?>"
                                         placeholder="<?php esc_attr_e('Masukkan atau pilih judul pelatihan', 'fresh-consultant'); ?>"
+                                        autocomplete="off"
+                                        role="combobox"
+                                        aria-autocomplete="list"
+                                        aria-expanded="false"
+                                        aria-controls="fc-judul-suggestions"
                                         required
                                     >
-                                    <datalist id="fc-pelatihan-options">
+                                    <ul id="fc-judul-suggestions" class="fc-autocomplete-menu" role="listbox" hidden>
                                         <?php foreach ($fc_all_trainings as $training_post) : ?>
-                                            <option value="<?php echo esc_attr($training_post->post_title); ?>"></option>
+                                            <li role="presentation">
+                                                <button type="button" class="fc-autocomplete-option" role="option" data-value="<?php echo esc_attr($training_post->post_title); ?>">
+                                                    <?php echo esc_html($training_post->post_title); ?>
+                                                </button>
+                                            </li>
                                         <?php endforeach; ?>
-                                    </datalist>
+                                    </ul>
                                     <span class="fc-field-error" data-error-for="judul_pelatihan"></span>
                                 </div>
 
@@ -193,17 +201,42 @@ $fc_register_img = file_exists(FC_THEME_DIR . '/assets/images/register-engineer.
                             <legend class="fc-step-heading"><?php esc_html_e('Informasi Tambahan & Konfirmasi', 'fresh-consultant'); ?></legend>
 
                             <div class="fc-field">
-                                <label for="fc_ms_sumber_info" class="fc-label">
+                                <span id="fc_ms_sumber_label" class="fc-label">
                                     <?php esc_html_e('Sumber Informasi', 'fresh-consultant'); ?>
-                                </label>
-                                <select id="fc_ms_sumber_info" name="sumber_info" class="fc-input fc-select-input">
-                                    <option value=""><?php esc_html_e('Pilih sumber informasi', 'fresh-consultant'); ?></option>
-                                    <option value="Google Search"><?php esc_html_e('Google Search', 'fresh-consultant'); ?></option>
-                                    <option value="Instagram / Media Sosial"><?php esc_html_e('Instagram / Media Sosial', 'fresh-consultant'); ?></option>
-                                    <option value="Rekomendasi Rekan Kerja"><?php esc_html_e('Rekomendasi Rekan Kerja', 'fresh-consultant'); ?></option>
-                                    <option value="Email Penawaran"><?php esc_html_e('Email Penawaran', 'fresh-consultant'); ?></option>
-                                    <option value="Lainnya"><?php esc_html_e('Lainnya', 'fresh-consultant'); ?></option>
-                                </select>
+                                </span>
+                                <div class="fc-dropdown fc-dropdown-full" id="fc-ms-sumber-dropdown" data-default-label="<?php esc_attr_e('Pilih sumber informasi', 'fresh-consultant'); ?>" data-default-value="">
+                                    <input type="hidden" id="fc_ms_sumber_info" name="sumber_info" value="">
+                                    <button
+                                        type="button"
+                                        class="fc-dropdown-trigger fc-dropdown-trigger-input"
+                                        aria-labelledby="fc_ms_sumber_label"
+                                        aria-haspopup="listbox"
+                                        aria-expanded="false"
+                                        aria-controls="fc-ms-sumber-menu"
+                                    >
+                                        <span class="fc-dropdown-label"><?php esc_html_e('Pilih sumber informasi', 'fresh-consultant'); ?></span>
+                                        <svg class="fc-dropdown-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                    </button>
+                                    <ul id="fc-ms-sumber-menu" class="fc-dropdown-menu" role="listbox" hidden>
+                                        <?php
+                                        $fc_sumber_options = [
+                                            'Google Search',
+                                            'Instagram / Media Sosial',
+                                            'Rekomendasi Rekan Kerja',
+                                            'Email Penawaran',
+                                            'Lainnya',
+                                        ];
+                                        foreach ($fc_sumber_options as $sumber_opt) :
+                                            ?>
+                                            <li role="presentation">
+                                                <button type="button" class="fc-dropdown-option" role="option" aria-selected="false" data-value="<?php echo esc_attr($sumber_opt); ?>" data-label="<?php echo esc_attr($sumber_opt); ?>">
+                                                    <span><?php echo esc_html($sumber_opt); ?></span>
+                                                    <svg class="fc-option-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                                                </button>
+                                            </li>
+                                        <?php endforeach; ?>
+                                    </ul>
+                                </div>
                                 <span class="fc-field-error" data-error-for="sumber_info"></span>
                             </div>
 

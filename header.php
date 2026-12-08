@@ -97,13 +97,13 @@ $fc_logo_src         = $fc_is_hero_header
                 id="fc-menu-toggle"
                 aria-controls="fc-primary-nav"
                 aria-expanded="false"
+                aria-label="<?php esc_attr_e('Buka menu navigasi', 'fresh-consultant'); ?>"
             >
                 <span class="fc-menu-toggle-icon" aria-hidden="true">
                     <span></span>
                     <span></span>
                     <span></span>
                 </span>
-                <span><?php esc_html_e('Menu', 'fresh-consultant'); ?></span>
             </button>
         </div>
     </div>
