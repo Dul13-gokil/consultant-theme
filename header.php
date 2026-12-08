@@ -5,6 +5,11 @@ if (!defined('ABSPATH')) {
 }
 
 $fc_registration_url = fc_get_registration_page_url();
+$fc_about_url        = fc_get_page_url_by_slug('tentang-kami');
+$fc_article_url      = fc_get_page_url_by_slug('artikel');
+$fc_activity_url     = fc_get_page_url_by_slug('aktivitas');
+$fc_contact_url      = fc_get_page_url_by_slug('kontak');
+
 $fc_is_hero_header   = is_front_page();
 $fc_header_class     = $fc_is_hero_header ? 'fc-header fc-header-overlay' : 'fc-header';
 $fc_logo_src         = $fc_is_hero_header
@@ -46,12 +51,12 @@ $fc_logo_src         = $fc_is_hero_header
                     </a>
                 </li>
                 <li>
-                    <a class="fc-nav-link" href="<?php echo esc_url(home_url('/#fc-footer-contact')); ?>">
+                    <a class="fc-nav-link<?php echo is_page('tentang-kami') ? ' is-current' : ''; ?>" href="<?php echo esc_url($fc_about_url); ?>">
                         <?php esc_html_e('Tentang Kami', 'fresh-consultant'); ?>
                     </a>
                 </li>
                 <li class="fc-nav-dropdown">
-                    <button type="button" class="fc-nav-link fc-nav-dropdown-btn" aria-expanded="false" aria-controls="fc-pelatihan-submenu">
+                    <button type="button" class="fc-nav-link fc-nav-dropdown-btn<?php echo (is_singular('pelatihan') || is_page('pendaftaran')) ? ' is-current' : ''; ?>" aria-expanded="false" aria-controls="fc-pelatihan-submenu">
                         <span><?php esc_html_e('Pelatihan', 'fresh-consultant'); ?></span>
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <polyline points="6 9 12 15 18 9"></polyline>
@@ -64,17 +69,17 @@ $fc_logo_src         = $fc_is_hero_header
                     </ul>
                 </li>
                 <li>
-                    <a class="fc-nav-link" href="<?php echo esc_url(home_url('/#section-sertifikasi')); ?>">
+                    <a class="fc-nav-link<?php echo is_page('artikel') ? ' is-current' : ''; ?>" href="<?php echo esc_url($fc_article_url); ?>">
                         <?php esc_html_e('Artikel', 'fresh-consultant'); ?>
                     </a>
                 </li>
                 <li>
-                    <a class="fc-nav-link" href="<?php echo esc_url(home_url('/#section-non-sertifikasi')); ?>">
+                    <a class="fc-nav-link<?php echo is_page('aktivitas') ? ' is-current' : ''; ?>" href="<?php echo esc_url($fc_activity_url); ?>">
                         <?php esc_html_e('Aktivitas', 'fresh-consultant'); ?>
                     </a>
                 </li>
                 <li>
-                    <a class="fc-nav-link" href="#fc-footer-contact">
+                    <a class="fc-nav-link<?php echo is_page('kontak') ? ' is-current' : ''; ?>" href="<?php echo esc_url($fc_contact_url); ?>">
                         <?php esc_html_e('Kontak', 'fresh-consultant'); ?>
                     </a>
                 </li>
@@ -88,7 +93,7 @@ $fc_logo_src         = $fc_is_hero_header
                     <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
                 </svg>
             </a>
-            <a class="fc-btn fc-btn-primary fc-header-cta" href="<?php echo esc_url($fc_registration_url); ?>">
+            <a class="fc-btn fc-btn-primary fc-header-cta" href="<?php echo esc_url($fc_contact_url); ?>">
                 <?php esc_html_e('Hubungi Kami', 'fresh-consultant'); ?>
             </a>
             <button

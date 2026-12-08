@@ -33,35 +33,73 @@ function fc_theme_setup(): void {
 }
 add_action('after_setup_theme', 'fc_theme_setup');
 
-function fc_ensure_registration_page(): int {
-    $existing_page = get_page_by_path('pendaftaran');
-    if ($existing_page instanceof WP_Post) {
-        return (int) $existing_page->ID;
+function fc_ensure_core_pages(): void {
+    $pages = [
+        [
+            'slug'     => 'pendaftaran',
+            'title'    => 'Pendaftaran Pelatihan',
+            'template' => 'page-pendaftaran.php',
+        ],
+        [
+            'slug'     => 'tentang-kami',
+            'title'    => 'Tentang Kami',
+            'template' => 'page-tentang-kami.php',
+        ],
+        [
+            'slug'     => 'artikel',
+            'title'    => 'Artikel',
+            'template' => 'page-artikel.php',
+        ],
+        [
+            'slug'     => 'aktivitas',
+            'title'    => 'Aktivitas',
+            'template' => 'page-aktivitas.php',
+        ],
+        [
+            'slug'     => 'kontak',
+            'title'    => 'Kontak',
+            'template' => 'page-kontak.php',
+        ],
+    ];
+
+    foreach ($pages as $page_config) {
+        $existing = get_page_by_path($page_config['slug']);
+        if ($existing instanceof WP_Post) {
+            update_post_meta($existing->ID, '_wp_page_template', $page_config['template']);
+            continue;
+        }
+
+        $page_id = wp_insert_post([
+            'post_title'   => $page_config['title'],
+            'post_name'    => $page_config['slug'],
+            'post_status'  => 'publish',
+            'post_type'    => 'page',
+            'post_content' => '',
+        ]);
+
+        if (!is_wp_error($page_id) && $page_id > 0) {
+            update_post_meta($page_id, '_wp_page_template', $page_config['template']);
+        }
     }
-
-    $page_id = wp_insert_post([
-        'post_title'   => 'Pendaftaran Pelatihan',
-        'post_name'    => 'pendaftaran',
-        'post_status'  => 'publish',
-        'post_type'    => 'page',
-        'post_content' => '',
-    ]);
-
-    if (!is_wp_error($page_id) && $page_id > 0) {
-        update_post_meta($page_id, '_wp_page_template', 'page-pendaftaran.php');
-        return (int) $page_id;
-    }
-
-    return 0;
 }
 
-function fc_get_registration_page_url(): string {
+function fc_ensure_registration_page(): int {
+    fc_ensure_core_pages();
     $page = get_page_by_path('pendaftaran');
+    return $page instanceof WP_Post ? (int) $page->ID : 0;
+}
+
+function fc_get_page_url_by_slug(string $slug): string {
+    $page = get_page_by_path($slug);
     if ($page instanceof WP_Post) {
         return (string) get_permalink($page->ID);
     }
 
-    return home_url('/pendaftaran/');
+    return home_url('/' . trim($slug, '/') . '/');
+}
+
+function fc_get_registration_page_url(): string {
+    return fc_get_page_url_by_slug('pendaftaran');
 }
 
 function fc_format_indonesian_date(string $date_string): string {

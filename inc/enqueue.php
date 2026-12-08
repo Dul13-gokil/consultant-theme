@@ -53,7 +53,7 @@ function fc_enqueue_assets(): void {
     }
 
     $detail_js_path = FC_THEME_DIR . '/assets/js/detail.js';
-    if (is_singular('pelatihan') && file_exists($detail_js_path)) {
+    if ((is_singular('pelatihan') || is_page_template('page-kontak.php') || is_page('kontak')) && file_exists($detail_js_path)) {
         wp_enqueue_script(
             'fc-detail-script',
             FC_THEME_URI . '/assets/js/detail.js',

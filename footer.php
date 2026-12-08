@@ -4,7 +4,10 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-$fc_registration_url = fc_get_registration_page_url();
+$fc_about_url    = fc_get_page_url_by_slug('tentang-kami');
+$fc_contact_url  = fc_get_page_url_by_slug('kontak');
+$fc_article_url  = fc_get_page_url_by_slug('artikel');
+$fc_activity_url = fc_get_page_url_by_slug('aktivitas');
 ?>
 <footer id="fc-footer-contact" class="fc-footer">
     <div class="fc-container">
@@ -68,10 +71,10 @@ $fc_registration_url = fc_get_registration_page_url();
                 <h2 class="fc-footer-heading"><?php esc_html_e('Navigasi', 'fresh-consultant'); ?></h2>
                 <ul class="fc-footer-list">
                     <li><a href="<?php echo esc_url(home_url('/')); ?>"><?php esc_html_e('Beranda', 'fresh-consultant'); ?></a></li>
-                    <li><a href="<?php echo esc_url(home_url('/#fc-footer-contact')); ?>"><?php esc_html_e('Tentang Kami', 'fresh-consultant'); ?></a></li>
-                    <li><a href="<?php echo esc_url($fc_registration_url); ?>"><?php esc_html_e('Kontak', 'fresh-consultant'); ?></a></li>
-                    <li><a href="<?php echo esc_url(home_url('/#section-sertifikasi')); ?>"><?php esc_html_e('Artikel', 'fresh-consultant'); ?></a></li>
-                    <li><a href="<?php echo esc_url(home_url('/#section-non-sertifikasi')); ?>"><?php esc_html_e('Aktivitas', 'fresh-consultant'); ?></a></li>
+                    <li><a href="<?php echo esc_url($fc_about_url); ?>"><?php esc_html_e('Tentang Kami', 'fresh-consultant'); ?></a></li>
+                    <li><a href="<?php echo esc_url($fc_contact_url); ?>"><?php esc_html_e('Kontak', 'fresh-consultant'); ?></a></li>
+                    <li><a href="<?php echo esc_url($fc_article_url); ?>"><?php esc_html_e('Artikel', 'fresh-consultant'); ?></a></li>
+                    <li><a href="<?php echo esc_url($fc_activity_url); ?>"><?php esc_html_e('Aktivitas', 'fresh-consultant'); ?></a></li>
                 </ul>
             </div>
 
@@ -223,7 +226,7 @@ $fc_registration_url = fc_get_registration_page_url();
         if (!prefersReduced && 'IntersectionObserver' in window) {
             document.documentElement.classList.add('fc-anim-ready');
             var revealTargets = Array.prototype.slice.call(document.querySelectorAll(
-                '.fc-hero-content, .fc-filter-form, .fc-section-header, .fc-card, .fc-pagination-wrap, .fc-detail-hero-copy, .fc-detail-hero-media, .fc-info-bar-grid, .fc-detail-section, .fc-sidebar-card, .fc-register-shell, .fc-footer-grid'
+                '.fc-hero-content, .fc-filter-form, .fc-section-header, .fc-card, .fc-pagination-wrap, .fc-detail-hero-copy, .fc-detail-hero-media, .fc-info-bar-grid, .fc-detail-section, .fc-sidebar-card, .fc-register-shell, .fc-about-grid, .fc-pillar-card, .fc-article-card, .fc-contact-info-card, .fc-cta-strip, .fc-footer-grid'
             ));
 
             revealTargets.forEach(function (el) {
