@@ -142,7 +142,11 @@ while (have_posts()) :
                 <section id="ringkasan" class="fc-detail-section">
                     <h2 class="fc-detail-heading"><?php esc_html_e('Tentang Pelatihan', 'fresh-consultant'); ?></h2>
                     <div class="fc-prose">
-                        <?php the_content(); ?>
+                        <?php if ($fc_meta['tentang_pelatihan'] !== '') : ?>
+                            <?php echo wp_kses_post(wpautop(esc_html($fc_meta['tentang_pelatihan']))); ?>
+                        <?php else : ?>
+                            <?php the_content(); ?>
+                        <?php endif; ?>
                     </div>
                 </section>
 

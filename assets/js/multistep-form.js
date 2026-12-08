@@ -18,6 +18,189 @@
     var summaryPeserta = document.getElementById('fc-summary-peserta');
     var summaryPerusahaan = document.getElementById('fc-summary-perusahaan');
     var summaryKontak = document.getElementById('fc-summary-kontak');
+    var summaryScheduleRow = document.getElementById('fc-summary-schedule-row');
+    var summaryJadwal = document.getElementById('fc-summary-jadwal');
+    var summaryModeRow = document.getElementById('fc-summary-mode-row');
+    var summaryMode = document.getElementById('fc-summary-mode');
+
+    var pelatihanIdInput = document.getElementById('fc_ms_pelatihan_id');
+    var previewCard = document.getElementById('fc-ms-training-preview');
+    var previewToggle = document.getElementById('fc-ms-preview-toggle');
+    var previewDetails = document.getElementById('fc-ms-preview-details');
+    var catalogScript = document.getElementById('fc-training-catalog-data');
+    var catalogByTitle = {};
+    var activeTraining = null;
+
+    if (catalogScript) {
+        try {
+            var parsedCatalog = JSON.parse(catalogScript.textContent || '[]');
+            if (Array.isArray(parsedCatalog)) {
+                parsedCatalog.forEach(function (item) {
+                    if (item && item.title) {
+                        catalogByTitle[item.title.trim().toLowerCase()] = item;
+                    }
+                });
+            }
+        } catch (catalogErr) {
+        }
+    }
+
+    function fillPreviewList(ulEl, items) {
+        if (!ulEl) {
+            return;
+        }
+        ulEl.innerHTML = '';
+        var list = Array.isArray(items) ? items : [];
+        if (!list.length) {
+            var emptyLi = document.createElement('li');
+            emptyLi.className = 'is-empty';
+            emptyLi.textContent = '-';
+            ulEl.appendChild(emptyLi);
+            return;
+        }
+        list.forEach(function (text) {
+            var li = document.createElement('li');
+            li.textContent = text;
+            ulEl.appendChild(li);
+        });
+    }
+
+    function renderTrainingPreview(item) {
+        activeTraining = item || null;
+        if (pelatihanIdInput) {
+            pelatihanIdInput.value = item ? String(item.id || 0) : '0';
+        }
+        if (!previewCard) {
+            return;
+        }
+        if (!item) {
+            previewCard.hidden = true;
+            return;
+        }
+
+        var badgesEl = document.getElementById('fc-ms-pv-badges');
+        var titleEl = document.getElementById('fc-ms-pv-title');
+        var subEl = document.getElementById('fc-ms-pv-subtitle');
+        var jadwalEl = document.getElementById('fc-ms-pv-jadwal');
+        var metodeEl = document.getElementById('fc-ms-pv-metode');
+        var lokasiEl = document.getElementById('fc-ms-pv-lokasi');
+        var linkEl = document.getElementById('fc-ms-pv-link');
+        var tentangEl = document.getElementById('fc-ms-pv-tentang');
+        var modulsEl = document.getElementById('fc-ms-pv-moduls');
+        var tableWrap = document.getElementById('fc-ms-pv-jadwal-table');
+
+        if (badgesEl) {
+            badgesEl.innerHTML = '';
+            [item.sertifikasi, item.kategori, item.metode, item.durasi].filter(Boolean).forEach(function (label) {
+                var badge = document.createElement('span');
+                badge.className = 'fc-ms-pv-badge';
+                badge.textContent = label;
+                badgesEl.appendChild(badge);
+            });
+        }
+        if (titleEl) {
+            titleEl.textContent = item.title || '';
+        }
+        if (subEl) {
+            subEl.textContent = item.subtitle || '';
+            subEl.hidden = !item.subtitle;
+        }
+        if (jadwalEl) {
+            jadwalEl.textContent = item.jadwal_utama || '-';
+        }
+        if (metodeEl) {
+            metodeEl.textContent = item.metode_label || '-';
+        }
+        if (lokasiEl) {
+            lokasiEl.textContent = item.lokasi || '-';
+        }
+        if (linkEl && item.url) {
+            linkEl.setAttribute('href', item.url);
+        }
+        if (tentangEl) {
+            tentangEl.textContent = item.tentang || '-';
+        }
+
+        if (modulsEl) {
+            modulsEl.innerHTML = '';
+            var mods = Array.isArray(item.modul) ? item.modul : [];
+            mods.forEach(function (mod) {
+                var groupEl = document.createElement('div');
+                groupEl.className = 'fc-ms-pv-modul';
+                var headEl = document.createElement('p');
+                headEl.className = 'fc-ms-pv-modul-title';
+                headEl.textContent = mod.judul || '';
+                groupEl.appendChild(headEl);
+                var ul = document.createElement('ul');
+                ul.className = 'fc-ms-pv-list';
+                fillPreviewList(ul, mod.materi);
+                groupEl.appendChild(ul);
+                modulsEl.appendChild(groupEl);
+            });
+        }
+
+        fillPreviewList(document.getElementById('fc-ms-pv-persyaratan'), item.persyaratan);
+        fillPreviewList(document.getElementById('fc-ms-pv-fasilitas'), item.fasilitas);
+        fillPreviewList(document.getElementById('fc-ms-pv-method'), item.training_method);
+
+        if (tableWrap) {
+            tableWrap.innerHTML = '';
+            var rows = Array.isArray(item.jadwal_tersedia) ? item.jadwal_tersedia : [];
+            if (!rows.length) {
+                var emptyP = document.createElement('p');
+                emptyP.textContent = 'Jadwal terbaru menyesuaikan batch.';
+                tableWrap.appendChild(emptyP);
+            } else {
+                var tbl = document.createElement('table');
+                tbl.className = 'fc-ms-pv-table';
+                var thead = document.createElement('thead');
+                var htr = document.createElement('tr');
+                ['Tanggal', 'Waktu', 'Kota'].forEach(function (c) {
+                    var th = document.createElement('th');
+                    th.textContent = c;
+                    htr.appendChild(th);
+                });
+                thead.appendChild(htr);
+                tbl.appendChild(thead);
+
+                var tbody = document.createElement('tbody');
+                rows.forEach(function (r) {
+                    var tr = document.createElement('tr');
+                    [r.tanggal, r.waktu, r.kota].forEach(function (val) {
+                        var td = document.createElement('td');
+                        td.textContent = val || '-';
+                        tr.appendChild(td);
+                    });
+                    tbody.appendChild(tr);
+                });
+                tbl.appendChild(tbody);
+                tableWrap.appendChild(tbl);
+            }
+        }
+
+        previewCard.hidden = false;
+    }
+
+    function syncTrainingPreviewFromInput() {
+        if (!judulInput) {
+            return;
+        }
+        var key = judulInput.value.trim().toLowerCase();
+        renderTrainingPreview(catalogByTitle[key] || null);
+    }
+
+    if (previewToggle && previewDetails) {
+        previewToggle.addEventListener('click', function () {
+            var willOpen = previewDetails.hidden;
+            previewDetails.hidden = !willOpen;
+            previewToggle.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+            previewToggle.classList.toggle('is-open', willOpen);
+            var labelSpan = previewToggle.querySelector('span');
+            if (labelSpan) {
+                labelSpan.textContent = willOpen ? 'Sembunyikan Detail' : 'Lihat Detail Kurikulum & Jadwal';
+            }
+        });
+    }
 
     var stepNames = {
         1: 'Kebutuhan Pelatihan',
@@ -54,7 +237,10 @@
         };
 
         judulInput.addEventListener('focus', filterJudulMenu);
-        judulInput.addEventListener('input', filterJudulMenu);
+        judulInput.addEventListener('input', function () {
+            filterJudulMenu();
+            syncTrainingPreviewFromInput();
+        });
 
         judulMenu.addEventListener('mousedown', function (event) {
             event.preventDefault();
@@ -67,6 +253,7 @@
             }
             judulInput.value = optBtn.getAttribute('data-value') || '';
             clearFieldError('judul_pelatihan');
+            syncTrainingPreviewFromInput();
             closeJudulMenu();
             judulInput.focus();
         });
@@ -241,6 +428,22 @@
             var nama = form.elements.nama_lengkap.value.trim();
             var wa = form.elements.nomor_wa.value.trim();
             summaryKontak.textContent = nama && wa ? nama + ' (' + wa + ')' : (nama || wa || '-');
+        }
+        if (summaryScheduleRow && summaryJadwal) {
+            if (activeTraining && activeTraining.jadwal_utama) {
+                summaryJadwal.textContent = activeTraining.jadwal_utama;
+                summaryScheduleRow.hidden = false;
+            } else {
+                summaryScheduleRow.hidden = true;
+            }
+        }
+        if (summaryModeRow && summaryMode) {
+            if (activeTraining) {
+                summaryMode.textContent = (activeTraining.metode_label || '-') + ' | ' + (activeTraining.lokasi || '-');
+                summaryModeRow.hidden = false;
+            } else {
+                summaryModeRow.hidden = true;
+            }
         }
     }
 
@@ -434,5 +637,6 @@
             });
     });
 
+    syncTrainingPreviewFromInput();
     goToStep(1);
 })();

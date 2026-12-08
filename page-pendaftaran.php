@@ -14,6 +14,52 @@ $fc_all_trainings = get_posts([
     'orderby'        => 'title',
     'order'          => 'ASC',
 ]);
+
+$fc_metode_labels = [
+    'offline' => __('Tatap Muka (Offline)', 'fresh-consultant'),
+    'online'  => __('Kelas Daring (Online)', 'fresh-consultant'),
+    'hybrid'  => __('Tatap Muka & Daring (Hybrid)', 'fresh-consultant'),
+];
+
+$fc_training_catalog = [];
+foreach ($fc_all_trainings as $training_item) {
+    $tid            = (int) $training_item->ID;
+    $tmeta          = fc_get_pelatihan_meta($tid);
+    $t_sert_terms   = get_the_terms($tid, 'jenis_sertifikasi');
+    $t_kat_terms    = get_the_terms($tid, 'kategori_pelatihan');
+    $t_metode_terms = get_the_terms($tid, 'metode_pelatihan');
+    $t_lokasi_terms = get_the_terms($tid, 'lokasi_pelatihan');
+
+    $t_sert_name   = (is_array($t_sert_terms) && !empty($t_sert_terms)) ? (string) $t_sert_terms[0]->name : '';
+    $t_kat_name    = (is_array($t_kat_terms) && !empty($t_kat_terms)) ? (string) $t_kat_terms[0]->name : '';
+    $t_metode_slug = (is_array($t_metode_terms) && !empty($t_metode_terms)) ? (string) $t_metode_terms[0]->slug : '';
+    $t_metode_name = (is_array($t_metode_terms) && !empty($t_metode_terms)) ? (string) $t_metode_terms[0]->name : '';
+    $t_lokasi_text = (is_array($t_lokasi_terms) && !empty($t_lokasi_terms)) ? implode(', ', wp_list_pluck($t_lokasi_terms, 'name')) : 'Yogyakarta';
+
+    $t_first_sched = !empty($tmeta['jadwal_tersedia'][0]['tanggal']) ? (string) $tmeta['jadwal_tersedia'][0]['tanggal'] : '';
+    $t_jadwal_main = $t_first_sched !== '' ? $t_first_sched : fc_format_indonesian_date($tmeta['tanggal_mulai']);
+    $t_tentang     = $tmeta['tentang_pelatihan'] !== '' ? $tmeta['tentang_pelatihan'] : trim(wp_strip_all_tags($training_item->post_content));
+
+    $fc_training_catalog[] = [
+        'id'              => $tid,
+        'title'           => (string) $training_item->post_title,
+        'subtitle'        => $tmeta['subtitle'],
+        'url'             => (string) get_permalink($tid),
+        'sertifikasi'     => $t_sert_name,
+        'kategori'        => $t_kat_name,
+        'metode'          => $t_metode_name,
+        'metode_label'    => $fc_metode_labels[$t_metode_slug] ?? ($t_metode_name !== '' ? $t_metode_name : 'Tatap Muka (Offline)'),
+        'lokasi'          => $t_lokasi_text,
+        'durasi'          => $tmeta['durasi'],
+        'jadwal_utama'    => $t_jadwal_main !== '' ? $t_jadwal_main : 'Menyesuaikan Batch',
+        'tentang'         => $t_tentang,
+        'modul'           => $tmeta['modul_kurikulum'],
+        'persyaratan'     => $tmeta['persyaratan'],
+        'fasilitas'       => $tmeta['fasilitas'],
+        'training_method' => $tmeta['training_method'],
+        'jadwal_tersedia' => $tmeta['jadwal_tersedia'],
+    ];
+}
 $fc_register_img = file_exists(FC_THEME_DIR . '/assets/images/register-engineer.jpg')
     ? FC_THEME_URI . '/assets/images/register-engineer.jpg'
     : FC_THEME_URI . '/assets/images/register-visual.svg';
@@ -57,6 +103,7 @@ $fc_register_img = file_exists(FC_THEME_DIR . '/assets/images/register-engineer.
 
                     <form id="fc-multistep-form" class="fc-form" novalidate>
                         <?php wp_nonce_field('fc_ajax_nonce', 'nonce'); ?>
+                        <input type="hidden" id="fc_ms_pelatihan_id" name="pelatihan_id" value="0">
                         <input type="hidden" name="tipe_form" value="multistep">
                         <input type="text" name="fc_website_hp" value="" class="fc-sr-only" tabindex="-1" autocomplete="off" aria-hidden="true">
 
@@ -109,6 +156,63 @@ $fc_register_img = file_exists(FC_THEME_DIR . '/assets/images/register-engineer.
                                         required
                                     >
                                     <span class="fc-field-error" data-error-for="jumlah_peserta"></span>
+                                </div>
+                            </div>
+
+                            <div id="fc-ms-training-preview" class="fc-ms-preview-card" hidden>
+                                <div class="fc-ms-preview-head">
+                                    <div class="fc-ms-preview-badges" id="fc-ms-pv-badges"></div>
+                                    <h3 class="fc-ms-preview-title" id="fc-ms-pv-title"></h3>
+                                    <p class="fc-ms-preview-subtitle" id="fc-ms-pv-subtitle"></p>
+                                    <div class="fc-ms-preview-meta">
+                                        <span class="fc-ms-meta-chip">
+                                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2.5"></rect><line x1="16" y1="2.5" x2="16" y2="6"></line><line x1="8" y1="2.5" x2="8" y2="6"></line><line x1="3" y1="9.5" x2="21" y2="9.5"></line></svg>
+                                            <span id="fc-ms-pv-jadwal">-</span>
+                                        </span>
+                                        <span class="fc-ms-meta-chip">
+                                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5A2.5 2.5 0 0 1 7.5 2H19v19H7.5A2.5 2.5 0 0 1 5 18.5V4.5Z"></path><path d="M5 18.5A2.5 2.5 0 0 1 7.5 16H19"></path></svg>
+                                            <span id="fc-ms-pv-metode">-</span>
+                                        </span>
+                                        <span class="fc-ms-meta-chip">
+                                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5.5-8 11.5-8 11.5S4 15.5 4 10a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="2.8"></circle></svg>
+                                            <span id="fc-ms-pv-lokasi">-</span>
+                                        </span>
+                                    </div>
+                                    <div class="fc-ms-preview-controls">
+                                        <button type="button" id="fc-ms-preview-toggle" class="fc-ms-preview-toggle" aria-expanded="false" aria-controls="fc-ms-preview-details">
+                                            <span><?php esc_html_e('Lihat Detail Kurikulum & Jadwal', 'fresh-consultant'); ?></span>
+                                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                        </button>
+                                        <a id="fc-ms-pv-link" class="fc-ms-preview-link" href="#" target="_blank" rel="noopener noreferrer">
+                                            <?php esc_html_e('Buka Halaman Detail', 'fresh-consultant'); ?>
+                                        </a>
+                                    </div>
+                                </div>
+                                <div id="fc-ms-preview-details" class="fc-ms-preview-details" hidden>
+                                    <div class="fc-ms-pv-block">
+                                        <h4><?php esc_html_e('Tentang Pelatihan', 'fresh-consultant'); ?></h4>
+                                        <p id="fc-ms-pv-tentang"></p>
+                                    </div>
+                                    <div class="fc-ms-pv-block">
+                                        <h4><?php esc_html_e('Modul yang Dipelajari', 'fresh-consultant'); ?></h4>
+                                        <div id="fc-ms-pv-moduls"></div>
+                                    </div>
+                                    <div class="fc-ms-pv-block">
+                                        <h4><?php esc_html_e('Persyaratan Peserta', 'fresh-consultant'); ?></h4>
+                                        <ul id="fc-ms-pv-persyaratan" class="fc-ms-pv-list"></ul>
+                                    </div>
+                                    <div class="fc-ms-pv-block">
+                                        <h4><?php esc_html_e('Fasilitas', 'fresh-consultant'); ?></h4>
+                                        <ul id="fc-ms-pv-fasilitas" class="fc-ms-pv-list"></ul>
+                                    </div>
+                                    <div class="fc-ms-pv-block">
+                                        <h4><?php esc_html_e('Training Method', 'fresh-consultant'); ?></h4>
+                                        <ul id="fc-ms-pv-method" class="fc-ms-pv-list"></ul>
+                                    </div>
+                                    <div class="fc-ms-pv-block">
+                                        <h4><?php esc_html_e('Jadwal Pelatihan Tersedia', 'fresh-consultant'); ?></h4>
+                                        <div id="fc-ms-pv-jadwal-table"></div>
+                                    </div>
                                 </div>
                             </div>
 
@@ -271,6 +375,14 @@ $fc_register_img = file_exists(FC_THEME_DIR . '/assets/images/register-engineer.
                                         <dt><?php esc_html_e('Kontak', 'fresh-consultant'); ?></dt>
                                         <dd id="fc-summary-kontak">-</dd>
                                     </div>
+                                    <div id="fc-summary-schedule-row" hidden>
+                                        <dt><?php esc_html_e('Jadwal Terdekat', 'fresh-consultant'); ?></dt>
+                                        <dd id="fc-summary-jadwal">-</dd>
+                                    </div>
+                                    <div id="fc-summary-mode-row" hidden>
+                                        <dt><?php esc_html_e('Metode & Lokasi', 'fresh-consultant'); ?></dt>
+                                        <dd id="fc-summary-mode">-</dd>
+                                    </div>
                                 </dl>
                             </div>
 
@@ -289,5 +401,6 @@ $fc_register_img = file_exists(FC_THEME_DIR . '/assets/images/register-engineer.
         </div>
     </section>
 </main>
+<script type="application/json" id="fc-training-catalog-data"><?php echo wp_json_encode($fc_training_catalog, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT); ?></script>
 <?php
 get_footer();
