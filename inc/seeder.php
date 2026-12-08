@@ -62,11 +62,12 @@ function fc_get_dummy_pelatihan_dataset(): array {
     ]);
 
     $default_method = implode("\n", [
-        'Pemaparan Materi Interaktif',
-        'Studi Kasus Lapangan',
-        'Diskusi Kelompok & Tanya Jawab',
-        'Simulasi & Praktik Langsung',
-        'Evaluasi & Uji Kompetensi',
+        'Pre Test',
+        'Presentation',
+        'Discussion',
+        'Case Study',
+        'Post Test',
+        'Evaluation',
     ]);
 
     return [
@@ -76,38 +77,39 @@ function fc_get_dummy_pelatihan_dataset(): array {
             'excerpt'       => 'Program pembinaan resmi KEMNAKER RI untuk tenaga kerja bangunan tinggi dengan fokus keselamatan kerja di ketinggian.',
             'content'       => 'Pelatihan Pembinaan dan Sertifikasi Tenaga Kerja Bangunan Tinggi (TKBT) Tingkat 2 dirancang untuk membekali peserta dengan kompetensi teknis, pemahaman regulasi K3, serta kemampuan identifikasi bahaya saat bekerja di ketinggian menggunakan perangkat pelindung jatuh.',
             'kategori'      => 'k3-safety',
-            'metode'        => 'online',
+            'metode'        => 'offline',
             'sertifikasi'   => 'sertifikasi',
             'lokasi'        => 'yogyakarta',
-            'subtitle'      => 'Sesuai Kepdirjen Binwasnaker KEMNAKER RI No. 45/DJPPK/IX/2008',
-            'tanggal_mulai' => '2026-09-12',
+            'subtitle'      => 'Termasuk Sertifikat Kompetensi KEMNAKER RI (Lulus Ujian Evaluasi)',
+            'tanggal_mulai' => '2026-09-02',
             'durasi'        => '3 Hari (24 JP)',
             'modul'         => [
                 [
                     'judul'  => 'Kelompok Dasar',
                     'materi' => [
-                        'Peraturan Perundang-undangan K3 dalam Pekerjaan di Ketinggian',
-                        'Identifikasi Bahaya dan Penilaian Risiko Ketinggian',
+                        'Peraturan Perundang-Undangan K3 dalam Pekerjaan Pada Ketinggian (2JP)',
                     ],
                 ],
                 [
                     'judul'  => 'Kelompok Inti',
                     'materi' => [
-                        'Karakteristik Lantai Kerja Tetap dan Sementara',
-                        'Alat Pencegahan dan Penahan Jatuh Kolektif serta Perorangan',
-                        'Prinsip Penerapan Faktor Jatuh (Fall Factor)',
-                        'Prosedur Kerja Aman dan Penyelamatan Darurat di Ketinggian',
+                        'Karakteristik Lantai Kerja Tetap dan Lantai Kerja Sementara (1JP)',
+                        'Alat Pencegahan dan Penahan Jatuh Kolektif serta Alat Pembatas Gerak (1JP)',
+                        'Prinsip Penerapan Faktor Jatuh (1JP)',
+                        'Teori dan Praktek Bergerak Horizontal atau Vertikal Menggunakan Struktur Bangunan (4JP)',
+                        'Teori dan Praktek Teknik Bekerja Aman pada Struktur Bangunan dan Posisi Miring (1JP)',
+                        'Teori dan Praktek Teknik Menaikkan dan Menurunkan Barang dengan Sistem Katrol (1JP)',
                     ],
                 ],
                 [
                     'judul'  => 'Kelompok Penunjang',
                     'materi' => [
-                        'Evaluasi Teori dan Praktik Lapangan',
+                        'Teori dan Praktek Upaya Penyelamatan dalam Keadaan Darurat (2JP)',
                     ],
                 ],
             ],
             'jadwal'        => [
-                ['tanggal' => '12 - 14 September 2026', 'waktu' => '08.00 - 16.00 WIB', 'kota' => 'Yogyakarta'],
+                ['tanggal' => '2 - 4 September 2026', 'waktu' => '08.00 - 16.00 WIB', 'kota' => 'Yogyakarta'],
                 ['tanggal' => '10 - 12 Oktober 2026', 'waktu' => '08.00 - 16.00 WIB', 'kota' => 'Jakarta'],
             ],
             'persyaratan'   => $default_persyaratan,
@@ -130,17 +132,24 @@ function fc_get_dummy_pelatihan_dataset(): array {
                 [
                     'judul'  => 'Kelompok Dasar',
                     'materi' => [
-                        'Kebijakan K3 Nasional dan UU No. 1 Tahun 1970',
-                        'Kelembagaan dan Keahlian K3',
+                        'Kebijakan K3 Nasional dan UU No. 1 Tahun 1970 (4JP)',
+                        'Dasar-Dasar K3 dan Kelembagaan P2K3 (4JP)',
                     ],
                 ],
                 [
                     'judul'  => 'Kelompok Inti',
                     'materi' => [
-                        'Pengawasan Norma K3 Pesawat Uap, Bejana Tekan, dan Mekanik',
-                        'Pengawasan Norma K3 Listrik dan Penanggulangan Kebakaran',
-                        'Pengawasan Norma Kesehatan Kerja dan Lingkungan Kerja',
-                        'Sistem Manajemen K3 (SMK3) dan Audit SMK3',
+                        'Pengawasan Norma K3 Pesawat Uap, Bejana Tekan, dan Mekanik (12JP)',
+                        'Pengawasan Norma K3 Listrik dan Penanggulangan Kebakaran (10JP)',
+                        'Pengawasan Norma Kesehatan Kerja dan Lingkungan Kerja (8JP)',
+                        'Sistem Manajemen K3 (SMK3) dan Audit SMK3 (8JP)',
+                    ],
+                ],
+                [
+                    'judul'  => 'Kelompok Penunjang',
+                    'materi' => [
+                        'Praktek Kerja Lapangan (PKL) dan Penyusunan Laporan K3 (12JP)',
+                        'Seminar Hasil PKL dan Evaluasi Akhir KEMNAKER RI (6JP)',
                     ],
                 ],
             ],
@@ -166,17 +175,25 @@ function fc_get_dummy_pelatihan_dataset(): array {
             'durasi'        => '4 Hari (36 JP)',
             'modul'         => [
                 [
-                    'judul'  => 'Prinsip Audit SMK3',
+                    'judul'  => 'Kelompok Dasar',
                     'materi' => [
-                        'Konsep Dasar dan Kriteria Audit SMK3',
-                        'Perencanaan dan Daftar Periksa Audit',
+                        'Peraturan Perundangan SMK3 dan PP No. 50 Tahun 2012 (4JP)',
+                        'Konsep Dasar dan Prinsip Audit SMK3 (4JP)',
                     ],
                 ],
                 [
-                    'judul'  => 'Pelaksanaan & Pelaporan Audit',
+                    'judul'  => 'Kelompok Inti',
                     'materi' => [
-                        'Teknik Wawancara dan Verifikasi Bukti Objektif',
-                        'Penulisan Laporan Audit dan Tindak Lanjut Perbaikan',
+                        'Interpretasi 12 Elemen dan 166 Kriteria Audit SMK3 (10JP)',
+                        'Perencanaan Audit dan Penyusunan Daftar Periksa (6JP)',
+                        'Teknik Wawancara dan Verifikasi Bukti Objektif (6JP)',
+                    ],
+                ],
+                [
+                    'judul'  => 'Kelompok Penunjang',
+                    'materi' => [
+                        'Simulasi Audit Lapangan dan Penulisan Laporan Ketidaksesuaian (4JP)',
+                        'Evaluasi Tertulis dan Uji Kompetensi Auditor SMK3 (2JP)',
                     ],
                 ],
             ],
@@ -201,17 +218,25 @@ function fc_get_dummy_pelatihan_dataset(): array {
             'durasi'        => '3 Hari (30 JP)',
             'modul'         => [
                 [
-                    'judul'  => 'Dasar Pertolongan Pertama',
+                    'judul'  => 'Kelompok Dasar',
                     'materi' => [
-                        'Anatomi dan Fisiologi Tubuh Manusia',
-                        'Penilaian Korban dan Bantuan Hidup Dasar (RJP)',
+                        'Dasar-Dasar Kesehatan Kerja dan Peraturan P3K di Tempat Kerja (3JP)',
+                        'Anatomi dan Fisiologi Dasar Tubuh Manusia (3JP)',
                     ],
                 ],
                 [
-                    'judul'  => 'Penanganan Kasus Darurat',
+                    'judul'  => 'Kelompok Inti',
                     'materi' => [
-                        'Penanganan Perdarahan, Luka Bakar, dan Patah Tulang',
-                        'Teknik Evakuasi dan Transportasi Korban',
+                        'Penilaian Korban dan Bantuan Hidup Dasar / RJP (6JP)',
+                        'Penanganan Perdarahan, Syok, Luka Bakar, dan Patah Tulang (6JP)',
+                        'Penanganan Keracunan, Sengatan Listrik, dan Kondisi Khusus (4JP)',
+                    ],
+                ],
+                [
+                    'judul'  => 'Kelompok Penunjang',
+                    'materi' => [
+                        'Praktek Pembidaian, Pembalutan, dan Evakuasi Korban (6JP)',
+                        'Evaluasi Teori dan Praktek Sertifikasi Petugas P3K (2JP)',
                     ],
                 ],
             ],
@@ -236,15 +261,30 @@ function fc_get_dummy_pelatihan_dataset(): array {
             'durasi'        => '5 Hari (50 JP)',
             'modul'         => [
                 [
-                    'judul'  => 'Manajemen Keselamatan Konstruksi',
+                    'judul'  => 'Kelompok Dasar',
                     'materi' => [
-                        'Regulasi K3 Konstruksi dan Rencana Keselamatan Konstruksi',
-                        'Pengendalian Risiko Pekerjaan Galian dan Perancah',
+                        'Kebijakan dan Peraturan K3 Bidang Konstruksi (4JP)',
+                        'Pengetahuan Dasar Konstruksi Bangunan dan Infrastruktur (4JP)',
+                    ],
+                ],
+                [
+                    'judul'  => 'Kelompok Inti',
+                    'materi' => [
+                        'Penyusunan Rencana Keselamatan Konstruksi / RKK (8JP)',
+                        'Pengendalian Risiko Pekerjaan Galian, Perancah, dan Bekisting (8JP)',
+                        'K3 Pekerjaan Mekanikal, Elektrikal, dan Pesawat Angkat Proyek (8JP)',
+                    ],
+                ],
+                [
+                    'judul'  => 'Kelompok Penunjang',
+                    'materi' => [
+                        'Observasi Lapangan dan Penyusunan Laporan Inspeksi Proyek (6JP)',
+                        'Ujian Teori dan Evaluasi Kompetensi K3 Konstruksi (4JP)',
                     ],
                 ],
             ],
             'jadwal'        => [
-                ['tanggal' => '02 - 06 Oktober 2026', 'waktu' => '08.00 - 16.30 WIB', 'kota' => 'Surabaya'],
+                ['tanggal' => '2 - 6 Oktober 2026', 'waktu' => '08.00 - 16.30 WIB', 'kota' => 'Surabaya'],
             ],
             'persyaratan'   => $default_persyaratan,
             'fasilitas'     => $default_fasilitas,
@@ -264,16 +304,30 @@ function fc_get_dummy_pelatihan_dataset(): array {
             'durasi'        => '3 Hari (30 JP)',
             'modul'         => [
                 [
-                    'judul'  => 'Pengoperasian Aman Forklift',
+                    'judul'  => 'Kelompok Dasar',
                     'materi' => [
-                        'Komponen Utama dan Pemeriksaan Harian Forklift',
-                        'Segitiga Stabilitas dan Perhitungan Kapasitas Angkat',
-                        'Praktik Manuver dan Pemindahan Beban Aman',
+                        'Peraturan Perundangan K3 Pesawat Angkat dan Angkut (3JP)',
+                        'Jenis, Klasifikasi, dan Komponen Utama Forklift (3JP)',
+                    ],
+                ],
+                [
+                    'judul'  => 'Kelompok Inti',
+                    'materi' => [
+                        'Segitiga Stabilitas dan Perhitungan Kapasitas Beban Aman (6JP)',
+                        'Pemeriksaan Harian Pra-Operasi dan Pemeliharaan Dasar Unit (4JP)',
+                        'Prosedur Pengoperasian Aman dan Penanganan Kondisi Darurat (4JP)',
+                    ],
+                ],
+                [
+                    'judul'  => 'Kelompok Penunjang',
+                    'materi' => [
+                        'Praktek Manuver, Pengangkatan, dan Penumpukan Beban di Lapangan (8JP)',
+                        'Ujian Teori dan Praktek Lisensi SIO Operator Forklift (2JP)',
                     ],
                 ],
             ],
             'jadwal'        => [
-                ['tanggal' => '08 - 10 Oktober 2026', 'waktu' => '08.00 - 16.00 WIB', 'kota' => 'Jakarta'],
+                ['tanggal' => '8 - 10 Oktober 2026', 'waktu' => '08.00 - 16.00 WIB', 'kota' => 'Jakarta'],
             ],
             'persyaratan'   => $default_persyaratan,
             'fasilitas'     => $default_fasilitas,
@@ -290,13 +344,28 @@ function fc_get_dummy_pelatihan_dataset(): array {
             'lokasi'        => 'online',
             'subtitle'      => 'Skema Sertifikasi Okupasi Nasional BNSP Bidang Manajemen SDM',
             'tanggal_mulai' => '2026-10-14',
-            'durasi'        => '3 Hari',
+            'durasi'        => '3 Hari (24 JP)',
             'modul'         => [
                 [
-                    'judul'  => 'Unit Kompetensi Inti MSDM',
+                    'judul'  => 'Kelompok Dasar',
                     'materi' => [
-                        'Menyusun Uraian Jabatan dan Standar Kompetensi',
-                        'Melaksanakan Proses Seleksi dan Penilaian Kinerja',
+                        'Pemetaan SKKNI dan Skema Okupasi Human Capital Supervisor (3JP)',
+                        'Peraturan Ketenagakerjaan dan Hubungan Industrial Dasar (3JP)',
+                    ],
+                ],
+                [
+                    'judul'  => 'Kelompok Inti',
+                    'materi' => [
+                        'Menyusun Uraian Jabatan dan Standar Kompetensi Kerja (5JP)',
+                        'Melaksanakan Proses Rekrutmen dan Seleksi Berbasis Kompetensi (5JP)',
+                        'Mengelola Penilaian Kinerja dan Program Pengembangan Karyawan (4JP)',
+                    ],
+                ],
+                [
+                    'judul'  => 'Kelompok Penunjang',
+                    'materi' => [
+                        'Penyusunan Portofolio dan Simulasi Asesmen Mandiri APL-01/02 (2JP)',
+                        'Uji Kompetensi Resmi Bersama Asesor LSP Berlisensi BNSP (2JP)',
                     ],
                 ],
             ],
@@ -318,13 +387,28 @@ function fc_get_dummy_pelatihan_dataset(): array {
             'lokasi'        => 'bandung',
             'subtitle'      => 'Sesuai Permen LHK No. P.5/MENLHK/SETJEN/KUM.1/2/2018',
             'tanggal_mulai' => '2026-10-20',
-            'durasi'        => '4 Hari',
+            'durasi'        => '4 Hari (32 JP)',
             'modul'         => [
                 [
-                    'judul'  => 'Pengendalian Pencemaran Air',
+                    'judul'  => 'Kelompok Dasar',
                     'materi' => [
-                        'Identifikasi Sumber dan Karakteristik Air Limbah',
-                        'Pemantauan Kualitas dan Pelaporan Baku Mutu Air Limbah',
+                        'Regulasi Perlindungan Mutu Air dan Persetujuan Teknis IPAL (4JP)',
+                        'Identifikasi Sumber dan Karakteristik Air Limbah Industri (4JP)',
+                    ],
+                ],
+                [
+                    'judul'  => 'Kelompok Inti',
+                    'materi' => [
+                        'Penentuan Karakteristik dan Perhitungan Beban Pencemaran Air (6JP)',
+                        'Operasional IPAL, Daur Ulang Air Limbah, dan Pemantauan Baku Mutu (8JP)',
+                        'Pengendalian K3 dan Tanggap Darurat Pencemaran Air (4JP)',
+                    ],
+                ],
+                [
+                    'judul'  => 'Kelompok Penunjang',
+                    'materi' => [
+                        'Studi Kasus Penyusunan Laporan SIMPEL KLHK dan Portofolio (3JP)',
+                        'Uji Kompetensi Asesor BNSP Skema PPPA (3JP)',
                     ],
                 ],
             ],
@@ -346,18 +430,34 @@ function fc_get_dummy_pelatihan_dataset(): array {
             'lokasi'        => 'yogyakarta',
             'subtitle'      => 'Sesuai Permenaker No. 12 Tahun 2015 tentang K3 Listrik di Tempat Kerja',
             'tanggal_mulai' => '2026-10-26',
-            'durasi'        => '15 Hari',
+            'durasi'        => '15 Hari (140 JP)',
             'modul'         => [
                 [
-                    'judul'  => 'Teknologi & Pengujian K3 Listrik',
+                    'judul'  => 'Kelompok Dasar',
                     'materi' => [
-                        'Sistem Proteksi Petir dan Pembumian (Grounding)',
-                        'Prosedur Lockout Tagout (LOTO) dan Pengukuran Tahanan Isolasi',
+                        'Peraturan Perundangan K3 Listrik dan Permenaker No. 12 Tahun 2015 (6JP)',
+                        'Dasar Teknik Ketenagalistrikan dan Standar PUIL Terbaru (6JP)',
+                    ],
+                ],
+                [
+                    'judul'  => 'Kelompok Inti',
+                    'materi' => [
+                        'Sistem Proteksi Petir, Pembumian (Grounding), dan Proteksi Arus Bocor (16JP)',
+                        'K3 Instalasi Pembangkitan, Transmisi, Distribusi, dan Pemanfaatan Listrik (18JP)',
+                        'Prosedur Lockout Tagout (LOTO) dan Pengukuran Tahanan Isolasi (12JP)',
+                        'Klasifikasi Daerah Berbahaya (Hazardous Area) dan Peralatan Ex-Proof (10JP)',
+                    ],
+                ],
+                [
+                    'judul'  => 'Kelompok Penunjang',
+                    'materi' => [
+                        'Praktek Pemeriksaan, Pengujian Panel, dan Pengukuran Grounding (16JP)',
+                        'Seminar Laporan Pemeriksaan dan Evaluasi Akhir KEMNAKER RI (8JP)',
                     ],
                 ],
             ],
             'jadwal'        => [
-                ['tanggal' => '26 Oktober - 10 November 2026', 'waktu' => '08.00 - 17.00 WIB', 'kota' => 'Yogyakarta'],
+                ['tanggal' => '26 Okt - 10 Nov 2026', 'waktu' => '08.00 - 17.00 WIB', 'kota' => 'Yogyakarta'],
             ],
             'persyaratan'   => $default_persyaratan,
             'fasilitas'     => $default_fasilitas,
@@ -377,17 +477,23 @@ function fc_get_dummy_pelatihan_dataset(): array {
             'durasi'        => '2 Hari (16 JP)',
             'modul'         => [
                 [
-                    'judul'  => 'Pemahaman Klausul ISO 9001:2015',
+                    'judul'  => 'Pemahaman Dasar Mutu',
                     'materi' => [
-                        '7 Prinsip Manajemen Mutu dan Struktur High Level Structure',
-                        'Pemetaan Proses, Risiko, dan Sasaran Mutu',
+                        '7 Prinsip Manajemen Mutu dan Struktur High Level Structure (3JP)',
+                        'Konteks Organisasi, Kepemimpinan, dan Pihak Berkepentingan (3JP)',
                     ],
                 ],
                 [
-                    'judul'  => 'Implementasi & Dokumentasi',
+                    'judul'  => 'Implementasi Klausul Inti',
                     'materi' => [
-                        'Penyusunan SOP, Instruksi Kerja, dan Pengendalian Dokumen',
-                        'Persiapan Tinjauan Manajemen dan Perbaikan Berkelanjutan',
+                        'Pemetaan Proses Bisnis, Risk-Based Thinking, dan Sasaran Mutu (4JP)',
+                        'Penyusunan SOP, Instruksi Kerja, dan Pengendalian Informasi Terdokumentasi (3JP)',
+                    ],
+                ],
+                [
+                    'judul'  => 'Evaluasi & Peningkatan',
+                    'materi' => [
+                        'Pemantauan Kepuasan Pelanggan, Tinjauan Manajemen, dan Perbaikan Berkelanjutan (3JP)',
                     ],
                 ],
             ],
@@ -412,10 +518,23 @@ function fc_get_dummy_pelatihan_dataset(): array {
             'durasi'        => '2 Hari (16 JP)',
             'modul'         => [
                 [
-                    'judul'  => 'Metodologi Audit Internal',
+                    'judul'  => 'Fondasi ISO 45001 & ISO 19011',
                     'materi' => [
-                        'Interpretasi Klausul Kritis ISO 45001:2018',
-                        'Simulasi Audit Internal dan Penulisan CAR',
+                        'Interpretasi Klausul Kritis ISO 45001:2018 (3JP)',
+                        'Prinsip, Peran, dan Kompetensi Auditor Internal ISO 19011 (3JP)',
+                    ],
+                ],
+                [
+                    'judul'  => 'Teknik Pelaksanaan Audit',
+                    'materi' => [
+                        'Penyusunan Program Audit, Rencana Audit, dan Checklist (4JP)',
+                        'Teknik Wawancara, Sampling Bukti, dan Evaluasi Kepatuhan K3 (3JP)',
+                    ],
+                ],
+                [
+                    'judul'  => 'Pelaporan & Tindak Lanjut',
+                    'materi' => [
+                        'Penulisan Temuan NC/OFI, Root Cause Analysis, dan Verifikasi CAR (3JP)',
                     ],
                 ],
             ],
@@ -440,11 +559,23 @@ function fc_get_dummy_pelatihan_dataset(): array {
             'durasi'        => '2 Hari (16 JP)',
             'modul'         => [
                 [
-                    'judul'  => 'Analisis Risiko & JSA',
+                    'judul'  => 'Konsep Manajemen Risiko K3',
                     'materi' => [
-                        'Teknik Identifikasi Bahaya di Area Operasional',
-                        'Matriks Risiko dan Hierarki Pengendalian Bahaya',
-                        'Workshop Penyusunan Dokumen JSA',
+                        'Standar ISO 31000 dan Persyaratan Identifikasi Bahaya ISO 45001 (3JP)',
+                        'Klasifikasi Bahaya Fisik, Kimia, Biologi, Ergonomi, dan Psikososial (3JP)',
+                    ],
+                ],
+                [
+                    'judul'  => 'Penyusunan HIRADC & JSA',
+                    'materi' => [
+                        'Penilaian Risiko Menggunakan Matriks Kemungkinan & Keparahan (4JP)',
+                        'Penerapan 5 Hierarki Pengendalian Bahaya dan Residual Risk (3JP)',
+                    ],
+                ],
+                [
+                    'judul'  => 'Workshop & Review Lapangan',
+                    'materi' => [
+                        'Praktek Pembuatan Dokumen HIRADC & JSA dan Presentasi Kelompok (3JP)',
                     ],
                 ],
             ],
@@ -469,10 +600,23 @@ function fc_get_dummy_pelatihan_dataset(): array {
             'durasi'        => '2 Hari (16 JP)',
             'modul'         => [
                 [
-                    'judul'  => 'Tata Kelola Limbah B3',
+                    'judul'  => 'Regulasi & Klasifikasi Limbah B3',
                     'materi' => [
-                        'Klasifikasi, Simbol, dan Label Limbah B3',
-                        'Persyaratan Teknis TPS dan Pelaporan Festronik',
+                        'Kerangka Hukum PP No. 22 Tahun 2021 dan Permen LHK No. 6 Tahun 2021 (3JP)',
+                        'Identifikasi Kode, Kategori, Simbol, dan Label Limbah B3 (3JP)',
+                    ],
+                ],
+                [
+                    'judul'  => 'Teknis Penyimpanan & TPS B3',
+                    'materi' => [
+                        'Persyaratan Rincian Teknis TPS, Kemasan, dan Masa Simpan Limbah B3 (4JP)',
+                        'Pencatatan Logbook, Neraca Limbah B3, dan Tanggap Darurat Tumpahan (3JP)',
+                    ],
+                ],
+                [
+                    'judul'  => 'Pelaporan Elektronik KLHK',
+                    'materi' => [
+                        'Simulasi Pengisian Manifest Elektronik (Festronik) dan Pelaporan SIMPEL (3JP)',
                     ],
                 ],
             ],
@@ -497,15 +641,28 @@ function fc_get_dummy_pelatihan_dataset(): array {
             'durasi'        => '2 Hari (16 JP)',
             'modul'         => [
                 [
-                    'judul'  => 'Fondasi Kepemimpinan Efektif',
+                    'judul'  => 'Mindset & Peran Supervisor',
                     'materi' => [
-                        'Transisi Peran dari Staf Teknis ke Pemimpin Tim',
-                        'Teknik Delegasi, Coaching, dan Umpan Balik Konstruktif',
+                        'Transisi Peran dari Staf Teknis ke Pemimpin Tim (3JP)',
+                        'Situational Leadership dan Pemetaan Karakter Anggota Tim (3JP)',
+                    ],
+                ],
+                [
+                    'judul'  => 'Eksekusi & Pengelolaan Tim',
+                    'materi' => [
+                        'Teknik Delegasi Efektif, Monitoring Target, dan Problem Solving (4JP)',
+                        'Coaching, Counseling, dan Umpan Balik Kinerja Konstruktif (3JP)',
+                    ],
+                ],
+                [
+                    'judul'  => 'Simulasi & Action Plan',
+                    'materi' => [
+                        'Roleplay Penyelesaian Konflik Tim dan Rencana Aksi 90 Hari (3JP)',
                     ],
                 ],
             ],
             'jadwal'        => [
-                ['tanggal' => '05 - 06 Oktober 2026', 'waktu' => '08.30 - 16.30 WIB', 'kota' => 'Bandung'],
+                ['tanggal' => '5 - 6 Oktober 2026', 'waktu' => '08.30 - 16.30 WIB', 'kota' => 'Bandung'],
             ],
             'persyaratan'   => $default_persyaratan,
             'fasilitas'     => $default_fasilitas,
@@ -525,10 +682,23 @@ function fc_get_dummy_pelatihan_dataset(): array {
             'durasi'        => '2 Hari (16 JP)',
             'modul'         => [
                 [
-                    'judul'  => 'Aspek & Dampak Lingkungan',
+                    'judul'  => 'Pemahaman Klausul ISO 14001',
                     'materi' => [
-                        'Identifikasi Aspek Lingkungan Penting (EAIA)',
-                        'Kesiapsiagaan dan Tanggap Darurat Lingkungan',
+                        'Prinsip Perspektif Siklus Hidup dan Struktur Klausul 4-10 ISO 14001:2015 (3JP)',
+                        'Pemetaan Kewajiban Kepatuhan Lingkungan dan PROPER (3JP)',
+                    ],
+                ],
+                [
+                    'judul'  => 'Aspek Dampak & Pengendalian',
+                    'materi' => [
+                        'Identifikasi dan Evaluasi Aspek Lingkungan Penting / EAIA (4JP)',
+                        'Pengendalian Operasional, Efisiensi Energi, dan Tanggap Darurat Lingkungan (3JP)',
+                    ],
+                ],
+                [
+                    'judul'  => 'Evaluasi Kinerja Lingkungan',
+                    'materi' => [
+                        'Audit Kepatuhan Lingkungan, Tinjauan Manajemen, dan Program Perbaikan (3JP)',
                     ],
                 ],
             ],
@@ -553,10 +723,23 @@ function fc_get_dummy_pelatihan_dataset(): array {
             'durasi'        => '1 Hari (8 JP)',
             'modul'         => [
                 [
-                    'judul'  => 'Prinsip Defensive Driving',
+                    'judul'  => 'Dasar Keselamatan Berkendara',
                     'materi' => [
-                        'Analisis Penyebab Kecelakaan dan Jarak Aman Berkendara',
-                        'Pemeriksaan Pra-Operasi Kendaraan dan Manajemen Kelelahan',
+                        'Analisis Faktor Penyebab Kecelakaan dan Budaya Safety Driving (2JP)',
+                        'Manajemen Kelelahan (Fatigue Management) dan Kesiapan Pengemudi (1JP)',
+                    ],
+                ],
+                [
+                    'judul'  => 'Teknik Defensive Driving',
+                    'materi' => [
+                        'Aturan Jarak Aman, Blind Spot, dan Antisipasi Cuaca Ekstrem (2JP)',
+                        'Inspeksi Harian Kendaraan (P2H) Sebelum Beroperasi (1JP)',
+                    ],
+                ],
+                [
+                    'judul'  => 'Praktek & Evaluasi Lapangan',
+                    'materi' => [
+                        'Simulasi Pengereman Darurat, Manuver Aman, dan Evaluasi Pengemudi (2JP)',
                     ],
                 ],
             ],
@@ -581,10 +764,23 @@ function fc_get_dummy_pelatihan_dataset(): array {
             'durasi'        => '2 Hari (16 JP)',
             'modul'         => [
                 [
-                    'judul'  => 'Desain & Kalibrasi KPI',
+                    'judul'  => 'Konsep Manajemen Kinerja',
                     'materi' => [
-                        'Cascading Strategi ke KPI Departemen dan Individu',
-                        'Simulasi Penilaian Kinerja dan Tindak Lanjut Pengembangan',
+                        'Kerangka Balanced Scorecard, OKR, dan Prinsip SMART KPI (3JP)',
+                        'Menyelaraskan Strategi Perusahaan ke Peta Sasaran Departemen (3JP)',
+                    ],
+                ],
+                [
+                    'judul'  => 'Desain & Pembobotan KPI',
+                    'materi' => [
+                        'Cascading KPI ke Level Individu, Formula Skor, dan Polaritas KPI (4JP)',
+                        'Merancang Kamus KPI dan Dashboard Pemantauan Berkala (3JP)',
+                    ],
+                ],
+                [
+                    'judul'  => 'Kalibrasi & Performance Review',
+                    'materi' => [
+                        'Simulasi Sesi Penilaian Kinerja, Kalibrasi Nilai, dan Individual Development Plan (3JP)',
                     ],
                 ],
             ],
@@ -609,10 +805,23 @@ function fc_get_dummy_pelatihan_dataset(): array {
             'durasi'        => '3 Hari (24 JP)',
             'modul'         => [
                 [
-                    'judul'  => 'Perencanaan & Pengendalian Proyek',
+                    'judul'  => 'Perencanaan Ruang Lingkup Proyek',
                     'materi' => [
-                        'Penyusunan WBS, Critical Path Method, dan Kurva-S',
-                        'Evaluasi Kinerja Biaya dan Jadwal dengan EVM',
+                        'Siklus Hidup Proyek Konstruksi dan Penyusunan Work Breakdown Structure (4JP)',
+                        'Estimasi Durasi Aktivitas, RAB, dan Baseline Anggaran Proyek (4JP)',
+                    ],
+                ],
+                [
+                    'judul'  => 'Penjadwalan & Pengendalian Biaya',
+                    'materi' => [
+                        'Critical Path Method (CPM), Kurva-S, dan Resource Leveling (6JP)',
+                        'Analisis Kinerja Proyek Menggunakan Earned Value Management / EVM (4JP)',
+                    ],
+                ],
+                [
+                    'judul'  => 'Mitigasi Keterlambatan & Studi Kasus',
+                    'materi' => [
+                        'Manajemen Perubahan Kontrak, Crashing Jadwal, dan Laporan Progres Proyek (6JP)',
                     ],
                 ],
             ],
@@ -626,31 +835,41 @@ function fc_get_dummy_pelatihan_dataset(): array {
     ];
 }
 
-function fc_run_dummy_seeder(): array {
+function fc_run_dummy_seeder(bool $sync_existing = false): array {
     fc_seed_taxonomy_terms();
 
     $dataset = fc_get_dummy_pelatihan_dataset();
     $created = 0;
+    $updated = 0;
     $skipped = 0;
 
     foreach ($dataset as $item) {
         $existing = get_page_by_path($item['slug'], OBJECT, 'pelatihan');
+        $post_id  = 0;
+
         if ($existing instanceof WP_Post) {
-            $skipped++;
-            continue;
-        }
+            if (!$sync_existing) {
+                $skipped++;
+                continue;
+            }
+            $post_id = (int) $existing->ID;
+            $updated++;
+        } else {
+            $inserted = wp_insert_post([
+                'post_title'   => $item['title'],
+                'post_name'    => $item['slug'],
+                'post_excerpt' => $item['excerpt'],
+                'post_content' => $item['content'],
+                'post_status'  => 'publish',
+                'post_type'    => 'pelatihan',
+            ]);
 
-        $post_id = wp_insert_post([
-            'post_title'   => $item['title'],
-            'post_name'    => $item['slug'],
-            'post_excerpt' => $item['excerpt'],
-            'post_content' => $item['content'],
-            'post_status'  => 'publish',
-            'post_type'    => 'pelatihan',
-        ]);
+            if (is_wp_error($inserted) || $inserted <= 0) {
+                continue;
+            }
 
-        if (is_wp_error($post_id) || $post_id <= 0) {
-            continue;
+            $post_id = (int) $inserted;
+            $created++;
         }
 
         wp_set_object_terms($post_id, [$item['kategori']], 'kategori_pelatihan');
@@ -666,14 +885,13 @@ function fc_run_dummy_seeder(): array {
         update_post_meta($post_id, 'fc_fasilitas', $item['fasilitas']);
         update_post_meta($post_id, 'fc_training_method', $item['method']);
         update_post_meta($post_id, 'fc_jadwal_tersedia', wp_json_encode($item['jadwal'], JSON_UNESCAPED_UNICODE));
-
-        $created++;
     }
 
     update_option('fc_seeder_completed', '1');
 
     return [
         'created' => $created,
+        'updated' => $updated,
         'skipped' => $skipped,
         'total'   => count($dataset),
     ];
@@ -684,7 +902,7 @@ function fc_maybe_seed_dummy_data(): void {
         return;
     }
 
-    fc_run_dummy_seeder();
+    fc_run_dummy_seeder(false);
 }
 
 function fc_register_seeder_admin_menu(): void {
@@ -708,20 +926,22 @@ function fc_render_seeder_admin_page(): void {
 
     if (isset($_POST['fc_run_seeder_submit'])) {
         check_admin_referer('fc_run_seeder_action', 'fc_seeder_nonce');
-        $result = fc_run_dummy_seeder();
+        $sync_existing = !empty($_POST['fc_sync_existing']);
+        $result        = fc_run_dummy_seeder($sync_existing);
     }
     ?>
     <div class="wrap">
         <h1><?php esc_html_e('Seeder Data Dummy Pelatihan', 'fresh-consultant'); ?></h1>
-        <p><?php esc_html_e('Jalankan seeder untuk mengisi 18 data dummy pelatihan (9 Sertifikasi dan 9 Non Sertifikasi) beserta taxonomy dan meta fields tanpa membuat duplikasi.', 'fresh-consultant'); ?></p>
+        <p><?php esc_html_e('Jalankan seeder untuk mengisi 18 data dummy pelatihan (9 Sertifikasi dan 9 Non Sertifikasi) beserta 3 kelompok modul kurikulum lengkap.', 'fresh-consultant'); ?></p>
 
         <?php if (is_array($result)) : ?>
             <div class="notice notice-success is-dismissible">
                 <p>
                     <?php
                     echo esc_html(sprintf(
-                        __('Seeder selesai dijalankan. Dibuat: %d, Dilewati (sudah ada): %d, Total dataset: %d.', 'fresh-consultant'),
+                        __('Seeder selesai dijalankan. Dibuat: %d, Diperbarui: %d, Dilewati: %d, Total dataset: %d.', 'fresh-consultant'),
                         $result['created'],
+                        $result['updated'],
                         $result['skipped'],
                         $result['total']
                     ));
@@ -732,6 +952,12 @@ function fc_render_seeder_admin_page(): void {
 
         <form method="post">
             <?php wp_nonce_field('fc_run_seeder_action', 'fc_seeder_nonce'); ?>
+            <p>
+                <label>
+                    <input type="checkbox" name="fc_sync_existing" value="1">
+                    <?php esc_html_e('Perbarui juga modul & metadata data dummy yang sudah ada', 'fresh-consultant'); ?>
+                </label>
+            </p>
             <p>
                 <button type="submit" name="fc_run_seeder_submit" class="button button-primary">
                     <?php esc_html_e('Jalankan Seeder Dummy Pelatihan', 'fresh-consultant'); ?>

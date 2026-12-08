@@ -15,14 +15,22 @@ while (have_posts()) :
     $fc_lokasi_list = get_the_terms($fc_post_id, 'lokasi_pelatihan');
     $fc_kat_list    = get_the_terms($fc_post_id, 'kategori_pelatihan');
 
-    $fc_metode_names = is_array($fc_metode_list) ? wp_list_pluck($fc_metode_list, 'name') : [];
+    $fc_metode_slugs = is_array($fc_metode_list) ? wp_list_pluck($fc_metode_list, 'slug') : [];
     $fc_lokasi_names = is_array($fc_lokasi_list) ? wp_list_pluck($fc_lokasi_list, 'name') : [];
     $fc_kat_slugs    = is_array($fc_kat_list) ? wp_list_pluck($fc_kat_list, 'slug') : [];
 
-    $fc_metode_text = !empty($fc_metode_names) ? implode(' / ', $fc_metode_names) : __('Online & Offline', 'fresh-consultant');
-    $fc_lokasi_text = !empty($fc_lokasi_names) ? implode(', ', $fc_lokasi_names) : __('Yogyakarta', 'fresh-consultant');
-    $fc_tanggal     = fc_format_indonesian_date($fc_meta['tanggal_mulai']);
-    $fc_jadwal_info = trim($fc_tanggal . ($fc_meta['durasi'] !== '' ? ' (' . $fc_meta['durasi'] . ')' : ''));
+    $fc_metode_labels = [
+        'offline' => __('Tatap Muka (Offline)', 'fresh-consultant'),
+        'online'  => __('Kelas Daring (Online)', 'fresh-consultant'),
+        'hybrid'  => __('Tatap Muka & Daring (Hybrid)', 'fresh-consultant'),
+    ];
+
+    $fc_primary_metode = !empty($fc_metode_slugs) ? (string) $fc_metode_slugs[0] : '';
+    $fc_metode_text    = $fc_metode_labels[$fc_primary_metode] ?? __('Tatap Muka (Offline)', 'fresh-consultant');
+    $fc_lokasi_text    = !empty($fc_lokasi_names) ? implode(', ', $fc_lokasi_names) : __('Yogyakarta', 'fresh-consultant');
+    $fc_tanggal        = fc_format_indonesian_date($fc_meta['tanggal_mulai']);
+    $fc_first_schedule = !empty($fc_meta['jadwal_tersedia'][0]['tanggal']) ? (string) $fc_meta['jadwal_tersedia'][0]['tanggal'] : '';
+    $fc_jadwal_info    = $fc_first_schedule !== '' ? $fc_first_schedule : $fc_tanggal;
 
     $fc_hero_thumb = get_the_post_thumbnail_url($fc_post_id, 'fc-detail-hero');
     $fc_local_hero = file_exists(FC_THEME_DIR . '/assets/images/pelatihan-card.jpg')
@@ -58,9 +66,9 @@ while (have_posts()) :
                     <h1 class="fc-detail-title"><?php the_title(); ?></h1>
                     <?php if ($fc_meta['subtitle'] !== '') : ?>
                         <p class="fc-detail-subtitle">
-                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"></path>
-                                <path d="m9 12 2 2 4-4"></path>
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M15.1 3.9a2.8 2.8 0 0 0-3.1-.5 2.8 2.8 0 0 1-3.4.3 2.8 2.8 0 0 0-3.8 1.5 2.8 2.8 0 0 1-2 2.7 2.8 2.8 0 0 0-1.1 3.9 2.8 2.8 0 0 1 0 3.4 2.8 2.8 0 0 0 1.5 3.8 2.8 2.8 0 0 1 2.7 2 2.8 2.8 0 0 0 3.9 1.1 2.8 2.8 0 0 1 3.4 0 2.8 2.8 0 0 0 3.8-1.5 2.8 2.8 0 0 1 2-2.7 2.8 2.8 0 0 0 1.1-3.9 2.8 2.8 0 0 1 .1-2.5"></path>
+                                <path d="M8.5 12.2 11.2 14.9 20.5 5.2"></path>
                             </svg>
                             <span><?php echo esc_html($fc_meta['subtitle']); ?></span>
                         </p>
@@ -86,26 +94,32 @@ while (have_posts()) :
         <section class="fc-info-bar" aria-label="<?php esc_attr_e('Ringkasan Pelaksanaan', 'fresh-consultant'); ?>">
             <div class="fc-container fc-info-bar-grid">
                 <div class="fc-info-item">
-                    <svg class="fc-info-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-                        <line x1="16" y1="2" x2="16" y2="6"></line>
-                        <line x1="8" y1="2" x2="8" y2="6"></line>
-                        <line x1="3" y1="10" x2="21" y2="10"></line>
+                    <svg class="fc-info-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="3" y="4" width="18" height="17" rx="2.5"></rect>
+                        <line x1="16" y1="2.5" x2="16" y2="6"></line>
+                        <line x1="8" y1="2.5" x2="8" y2="6"></line>
+                        <line x1="3" y1="9.5" x2="21" y2="9.5"></line>
+                        <circle cx="8" cy="13.5" r="0.85" fill="currentColor"></circle>
+                        <circle cx="12" cy="13.5" r="0.85" fill="currentColor"></circle>
+                        <circle cx="16" cy="13.5" r="0.85" fill="currentColor"></circle>
+                        <circle cx="8" cy="17" r="0.85" fill="currentColor"></circle>
+                        <circle cx="12" cy="17" r="0.85" fill="currentColor"></circle>
+                        <circle cx="16" cy="17" r="0.85" fill="currentColor"></circle>
                     </svg>
                     <strong class="fc-info-value"><?php echo esc_html($fc_jadwal_info !== '' ? $fc_jadwal_info : __('Menyesuaikan Batch', 'fresh-consultant')); ?></strong>
                 </div>
                 <div class="fc-info-item">
-                    <svg class="fc-info-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
-                        <line x1="8" y1="21" x2="16" y2="21"></line>
-                        <line x1="12" y1="17" x2="12" y2="21"></line>
+                    <svg class="fc-info-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M5 4.5A2.5 2.5 0 0 1 7.5 2H19v19H7.5A2.5 2.5 0 0 1 5 18.5V4.5Z"></path>
+                        <path d="M5 18.5A2.5 2.5 0 0 1 7.5 16H19"></path>
+                        <path d="M12 2v7l2.2-1.5L16.4 9V2"></path>
                     </svg>
                     <strong class="fc-info-value"><?php echo esc_html($fc_metode_text); ?></strong>
                 </div>
                 <div class="fc-info-item">
-                    <svg class="fc-info-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                        <circle cx="12" cy="10" r="3"></circle>
+                    <svg class="fc-info-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M20 10c0 5.5-8 11.5-8 11.5S4 15.5 4 10a8 8 0 0 1 16 0Z"></path>
+                        <circle cx="12" cy="10" r="2.8"></circle>
                     </svg>
                     <strong class="fc-info-value"><?php echo esc_html($fc_lokasi_text); ?></strong>
                 </div>
@@ -140,7 +154,7 @@ while (have_posts()) :
                                 <?php
                                 $fc_modul_judul  = isset($modul['judul']) ? (string) $modul['judul'] : '';
                                 $fc_modul_materi = isset($modul['materi']) && is_array($modul['materi']) ? $modul['materi'] : [];
-                                $fc_is_open      = $index === 0;
+                                $fc_is_open      = true;
                                 $fc_panel_id     = 'fc-modul-panel-' . $index;
                                 ?>
                                 <div class="fc-accordion-item<?php echo $fc_is_open ? ' is-open' : ''; ?>">

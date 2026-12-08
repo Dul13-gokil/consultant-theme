@@ -107,7 +107,7 @@ $fc_register_img = file_exists(FC_THEME_DIR . '/assets/images/register-engineer.
                                         class="fc-input"
                                         min="1"
                                         step="1"
-                                        placeholder="<?php esc_attr_e('Contoh: 10', 'fresh-consultant'); ?>"
+                                        placeholder="<?php esc_attr_e('Contoh: 10 Peserta', 'fresh-consultant'); ?>"
                                         required
                                     >
                                     <span class="fc-field-error" data-error-for="jumlah_peserta"></span>
