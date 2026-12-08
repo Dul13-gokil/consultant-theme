@@ -160,6 +160,11 @@
     }
 
     function showAlert(type, message) {
+        if (typeof window.fcShowToast === 'function') {
+            var title = type === 'success' ? 'Pendaftaran Berhasil' : 'Periksa Kembali Data Anda';
+            window.fcShowToast(type, title, message);
+            return;
+        }
         if (!alertBox) {
             return;
         }

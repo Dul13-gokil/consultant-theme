@@ -88,6 +88,14 @@
     }
 
     function showAlert(type, message) {
+        if (typeof window.fcShowToast === 'function') {
+            var isContact = quickForm.elements.sumber_info && quickForm.elements.sumber_info.value === 'Halaman Kontak';
+            var title = type === 'success'
+                ? (isContact ? 'Pesan Berhasil Dikirim' : 'Pendaftaran Berhasil')
+                : 'Periksa Kembali Data Anda';
+            window.fcShowToast(type, title, message);
+            return;
+        }
         if (!alertBox) {
             return;
         }

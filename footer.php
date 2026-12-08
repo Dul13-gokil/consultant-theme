@@ -138,6 +138,7 @@ $fc_activity_url = fc_get_page_url_by_slug('aktivitas');
         </div>
     </div>
 </footer>
+<div id="fc-toast-root" class="fc-toast-root" aria-live="polite" aria-atomic="true"></div>
 <script>
     (function () {
         var toggle = document.getElementById('fc-menu-toggle');
@@ -191,6 +192,110 @@ $fc_activity_url = fc_get_page_url_by_slug('aktivitas');
             window.addEventListener('scroll', updateHeaderPosition, { passive: true });
             window.addEventListener('resize', updateHeaderPosition, { passive: true });
         }
+
+        var toastRoot = document.getElementById('fc-toast-root');
+        var activeToastTimer = null;
+
+        window.fcShowToast = function (type, title, message) {
+            if (!toastRoot) {
+                return;
+            }
+            if (activeToastTimer) {
+                clearTimeout(activeToastTimer);
+                activeToastTimer = null;
+            }
+
+            var topSpace = 20;
+            if (adminBar) {
+                var barPos = adminBar.getBoundingClientRect();
+                topSpace = Math.max(20, Math.round(barPos.bottom) + 14);
+            }
+            toastRoot.style.top = topSpace + 'px';
+
+            var isSuccess = type === 'success';
+            var iconSvg = isSuccess
+                ? '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>'
+                : '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>';
+
+            toastRoot.innerHTML = '';
+
+            var toast = document.createElement('div');
+            toast.className = 'fc-toast ' + (isSuccess ? 'is-success' : 'is-error');
+            toast.setAttribute('role', isSuccess ? 'status' : 'alert');
+
+            var iconEl = document.createElement('span');
+            iconEl.className = 'fc-toast-icon';
+            iconEl.innerHTML = iconSvg;
+
+            var contentEl = document.createElement('div');
+            contentEl.className = 'fc-toast-content';
+
+            var titleEl = document.createElement('p');
+            titleEl.className = 'fc-toast-title';
+            titleEl.textContent = title || (isSuccess ? 'Berhasil' : 'Terjadi Kesalahan');
+
+            var msgEl = document.createElement('p');
+            msgEl.className = 'fc-toast-message';
+            msgEl.textContent = message || '';
+
+            contentEl.appendChild(titleEl);
+            if (message) {
+                contentEl.appendChild(msgEl);
+            }
+
+            var closeBtn = document.createElement('button');
+            closeBtn.type = 'button';
+            closeBtn.className = 'fc-toast-close';
+            closeBtn.setAttribute('aria-label', 'Tutup notifikasi');
+            closeBtn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>';
+
+            var dismissToast = function () {
+                toast.classList.remove('is-visible');
+                setTimeout(function () {
+                    if (toast.parentNode) {
+                        toast.parentNode.removeChild(toast);
+                    }
+                }, 260);
+            };
+
+            closeBtn.addEventListener('click', function () {
+                if (activeToastTimer) {
+                    clearTimeout(activeToastTimer);
+                }
+                dismissToast();
+            });
+
+            toast.addEventListener('mouseenter', function () {
+                if (activeToastTimer) {
+                    clearTimeout(activeToastTimer);
+                    activeToastTimer = null;
+                }
+            });
+
+            toast.addEventListener('mouseleave', function () {
+                activeToastTimer = setTimeout(dismissToast, 3200);
+            });
+
+            toast.appendChild(iconEl);
+            toast.appendChild(contentEl);
+            toast.appendChild(closeBtn);
+            toastRoot.appendChild(toast);
+
+            requestAnimationFrame(function () {
+                toast.classList.add('is-visible');
+            });
+
+            activeToastTimer = setTimeout(dismissToast, 5500);
+        };
+
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape' && toastRoot && toastRoot.firstElementChild) {
+                var btn = toastRoot.firstElementChild.querySelector('.fc-toast-close');
+                if (btn) {
+                    btn.click();
+                }
+            }
+        });
 
         var focusSearchCentered = function () {
             var searchField = document.getElementById('fc-filter-search');
