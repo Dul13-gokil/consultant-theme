@@ -15,6 +15,13 @@ function fc_get_localized_ajax_data(): array {
 
 function fc_enqueue_assets(): void {
     wp_enqueue_style(
+        'fc-google-fonts',
+        'https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap',
+        [],
+        null
+    );
+
+    wp_enqueue_style(
         'fc-theme-style',
         get_stylesheet_uri(),
         [],
@@ -26,7 +33,7 @@ function fc_enqueue_assets(): void {
         wp_enqueue_style(
             'fc-main-style',
             FC_THEME_URI . '/assets/css/main.css',
-            ['fc-theme-style'],
+            ['fc-google-fonts', 'fc-theme-style'],
             (string) filemtime($main_css_path)
         );
     }

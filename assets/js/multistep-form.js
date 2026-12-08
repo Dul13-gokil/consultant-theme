@@ -1,0 +1,258 @@
+(function () {
+    'use strict';
+
+    var form = document.getElementById('fc-multistep-form');
+    if (!form || typeof fcAjax === 'undefined') {
+        return;
+    }
+
+    var panels = Array.prototype.slice.call(form.querySelectorAll('.fc-step-panel'));
+    var segments = Array.prototype.slice.call(document.querySelectorAll('.fc-progress-segment'));
+    var progressBar = document.getElementById('fc-progress-bar');
+    var stepCounter = document.getElementById('fc-step-counter');
+    var stepLabel = document.getElementById('fc-step-label');
+    var alertBox = document.getElementById('fc-ms-alert');
+    var submitBtn = document.getElementById('fc-ms-submit-btn');
+
+    var summaryJudul = document.getElementById('fc-summary-judul');
+    var summaryPeserta = document.getElementById('fc-summary-peserta');
+    var summaryPerusahaan = document.getElementById('fc-summary-perusahaan');
+    var summaryKontak = document.getElementById('fc-summary-kontak');
+
+    var stepNames = {
+        1: 'Kebutuhan Pelatihan',
+        2: 'Data Penanggung Jawab',
+        3: 'Konfirmasi Pendaftaran'
+    };
+
+    var currentStep = 1;
+
+    function clearErrors(scope) {
+        var root = scope || form;
+        root.querySelectorAll('.fc-field-error').forEach(function (el) {
+            el.textContent = '';
+        });
+        root.querySelectorAll('.fc-input').forEach(function (el) {
+            el.classList.remove('is-invalid');
+        });
+    }
+
+    function setFieldError(fieldName, message) {
+        var errorEl = form.querySelector('[data-error-for="' + fieldName + '"]');
+        var inputEl = form.querySelector('[name="' + fieldName + '"]');
+        if (errorEl) {
+            errorEl.textContent = message;
+        }
+        if (inputEl) {
+            inputEl.classList.add('is-invalid');
+        }
+    }
+
+    function showAlert(type, message) {
+        if (!alertBox) {
+            return;
+        }
+        alertBox.textContent = message;
+        alertBox.className = 'fc-form-alert ' + (type === 'success' ? 'is-success' : 'is-error');
+        alertBox.hidden = false;
+    }
+
+    function hideAlert() {
+        if (alertBox) {
+            alertBox.hidden = true;
+        }
+    }
+
+    function updateSummary() {
+        if (summaryJudul) {
+            summaryJudul.textContent = form.elements.judul_pelatihan.value.trim() || '-';
+        }
+        if (summaryPeserta) {
+            var count = form.elements.jumlah_peserta.value.trim();
+            summaryPeserta.textContent = count ? count + ' Peserta' : '-';
+        }
+        if (summaryPerusahaan) {
+            summaryPerusahaan.textContent = form.elements.nama_perusahaan.value.trim() || '-';
+        }
+        if (summaryKontak) {
+            var nama = form.elements.nama_lengkap.value.trim();
+            var wa = form.elements.nomor_wa.value.trim();
+            summaryKontak.textContent = nama && wa ? nama + ' (' + wa + ')' : (nama || wa || '-');
+        }
+    }
+
+    function goToStep(stepNumber) {
+        currentStep = stepNumber;
+
+        panels.forEach(function (panel) {
+            var panelStep = parseInt(panel.getAttribute('data-step'), 10);
+            var isMatch = panelStep === currentStep;
+            panel.hidden = !isMatch;
+            panel.classList.toggle('is-active', isMatch);
+        });
+
+        segments.forEach(function (segment) {
+            var barStep = parseInt(segment.getAttribute('data-step-bar'), 10);
+            segment.classList.toggle('is-active', barStep === currentStep);
+            segment.classList.toggle('is-complete', barStep < currentStep);
+        });
+
+        if (progressBar) {
+            progressBar.setAttribute('aria-valuenow', String(currentStep));
+        }
+        if (stepCounter) {
+            stepCounter.textContent = 'Langkah ' + currentStep + ' dari 3';
+        }
+        if (stepLabel) {
+            stepLabel.textContent = stepNames[currentStep] || '';
+        }
+        if (currentStep === 3) {
+            updateSummary();
+        }
+    }
+
+    function validateStep(stepNumber) {
+        var panel = form.querySelector('.fc-step-panel[data-step="' + stepNumber + '"]');
+        clearErrors(panel);
+        hideAlert();
+
+        var isValid = true;
+
+        if (stepNumber === 1) {
+            var judul = form.elements.judul_pelatihan.value.trim();
+            var peserta = form.elements.jumlah_peserta.value.trim();
+            var perusahaan = form.elements.nama_perusahaan.value.trim();
+
+            if (!judul) {
+                setFieldError('judul_pelatihan', 'Judul pelatihan wajib diisi.');
+                isValid = false;
+            }
+            if (!peserta || !/^\d+$/.test(peserta) || parseInt(peserta, 10) < 1) {
+                setFieldError('jumlah_peserta', 'Jumlah peserta harus berupa angka minimal 1.');
+                isValid = false;
+            }
+            if (!perusahaan) {
+                setFieldError('nama_perusahaan', 'Nama perusahaan wajib diisi.');
+                isValid = false;
+            }
+        }
+
+        if (stepNumber === 2) {
+            var nama = form.elements.nama_lengkap.value.trim();
+            var email = form.elements.email.value.trim();
+            var wa = form.elements.nomor_wa.value.trim();
+
+            if (!nama) {
+                setFieldError('nama_lengkap', 'Nama lengkap wajib diisi.');
+                isValid = false;
+            }
+            if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                setFieldError('email', 'Format alamat email tidak valid.');
+                isValid = false;
+            }
+            var digits = wa.replace(/\D+/g, '');
+            if (!wa || digits.length < 9 || digits.length > 15) {
+                setFieldError('nomor_wa', 'Nomor WhatsApp harus 9 hingga 15 digit angka.');
+                isValid = false;
+            }
+        }
+
+        if (!isValid && panel) {
+            var firstInvalid = panel.querySelector('.is-invalid');
+            if (firstInvalid) {
+                firstInvalid.focus();
+            }
+        }
+
+        return isValid;
+    }
+
+    function findStepForField(fieldName) {
+        var inputEl = form.querySelector('[name="' + fieldName + '"]');
+        if (!inputEl) {
+            return currentStep;
+        }
+        var panel = inputEl.closest('.fc-step-panel');
+        return panel ? parseInt(panel.getAttribute('data-step'), 10) : currentStep;
+    }
+
+    form.addEventListener('click', function (event) {
+        if (event.target.closest('.fc-next-step')) {
+            if (validateStep(currentStep) && currentStep < 3) {
+                goToStep(currentStep + 1);
+            }
+        }
+
+        if (event.target.closest('.fc-prev-step')) {
+            hideAlert();
+            if (currentStep > 1) {
+                goToStep(currentStep - 1);
+            }
+        }
+    });
+
+    form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        hideAlert();
+
+        if (!validateStep(1)) {
+            goToStep(1);
+            return;
+        }
+        if (!validateStep(2)) {
+            goToStep(2);
+            return;
+        }
+
+        var originalText = submitBtn ? submitBtn.textContent : '';
+        if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Mengirim pendaftaran...';
+        }
+
+        var formData = new FormData(form);
+        formData.append('action', fcAjax.registerAction);
+        formData.set('nonce', fcAjax.nonce);
+
+        fetch(fcAjax.ajaxUrl, {
+            method: 'POST',
+            body: formData
+        })
+            .then(function (response) {
+                return response.json();
+            })
+            .then(function (payload) {
+                if (payload && payload.success) {
+                    showAlert('success', payload.data && payload.data.message ? payload.data.message : 'Pendaftaran berhasil dikirim.');
+                    form.reset();
+                    goToStep(1);
+                } else {
+                    var msg = payload && payload.data && payload.data.message ? payload.data.message : 'Mohon periksa kembali data pendaftaran Anda.';
+                    showAlert('error', msg);
+                    if (payload && payload.data && payload.data.errors) {
+                        var keys = Object.keys(payload.data.errors);
+                        var earliestStep = 3;
+                        keys.forEach(function (key) {
+                            setFieldError(key, payload.data.errors[key]);
+                            var stepForKey = findStepForField(key);
+                            if (stepForKey < earliestStep) {
+                                earliestStep = stepForKey;
+                            }
+                        });
+                        goToStep(earliestStep);
+                    }
+                }
+            })
+            .catch(function () {
+                showAlert('error', 'Terjadi gangguan jaringan. Silakan coba lagi.');
+            })
+            .finally(function () {
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = originalText;
+                }
+            });
+    });
+
+    goToStep(1);
+})();

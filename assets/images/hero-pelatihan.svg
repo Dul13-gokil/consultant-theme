@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 420" width="1440" height="420" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="fcHeroGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#061A40"/>
+      <stop offset="55%" stop-color="#0F2D6B"/>
+      <stop offset="100%" stop-color="#1849A9"/>
+    </linearGradient>
+    <linearGradient id="fcAccentBar" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#1849A9" stop-opacity="0.06"/>
+    </linearGradient>
+  </defs>
+  <rect width="1440" height="420" fill="url(#fcHeroGrad)"/>
+  <circle cx="1180" cy="95" r="210" fill="#1D4ED8" fill-opacity="0.22"/>
+  <circle cx="1290" cy="340" r="170" fill="#0EA5E9" fill-opacity="0.14"/>
+  <polygon points="880,420 1120,70 1440,70 1440,420" fill="url(#fcAccentBar)"/>
+  <g stroke="#93C5FD" stroke-opacity="0.14" stroke-width="1.5" fill="none">
+    <rect x="960" y="64" width="180" height="120" rx="12"/>
+    <rect x="1165" y="130" width="195" height="140" rx="12"/>
+    <rect x="1030" y="218" width="150" height="110" rx="12"/>
+  </g>
+  <g fill="#E0F2FE" fill-opacity="0.18">
+    <circle cx="990" cy="94" r="12"/>
+    <rect x="1014" y="86" width="96" height="8" rx="4"/>
+    <rect x="1014" y="102" width="64" height="6" rx="3"/>
+    <rect x="990" y="128" width="124" height="8" rx="4"/>
+    <rect x="990" y="146" width="92" height="8" rx="4"/>
+  </g>
+</svg>

@@ -265,8 +265,12 @@ function fc_validate_registration_payload(array $payload): array {
         $errors['nomor_wa'] = __('Nomor WhatsApp harus berisi 9 hingga 15 digit angka.', 'fresh-consultant');
     }
 
-    if ($tipe_form === 'quick_sidebar' && $payload['sumber_info'] === '') {
-        $errors['sumber_info'] = __('Sumber informasi wajib diisi.', 'fresh-consultant');
+    if ($tipe_form === 'quick_sidebar' && $payload['judul_pelatihan'] === '') {
+        $errors['judul_pelatihan'] = __('Judul pelatihan wajib diisi.', 'fresh-consultant');
+    }
+
+    if ($tipe_form === 'quick_sidebar' && $payload['pesan'] === '') {
+        $errors['pesan'] = __('Pesan wajib diisi.', 'fresh-consultant');
     }
 
     return $errors;

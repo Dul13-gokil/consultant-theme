@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" width="400" height="260">
+  <defs>
+    <linearGradient id="fcCardBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B2559"/>
+      <stop offset="100%" stop-color="#1849A9"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="260" fill="url(#fcCardBg)"/>
+  <circle cx="330" cy="52" r="72" fill="#3B82F6" fill-opacity="0.22"/>
+  <circle cx="70" cy="220" r="64" fill="#0EA5E9" fill-opacity="0.16"/>
+  <g transform="translate(132, 62)" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.9">
+    <path d="M68 14L14 40l54 26 54-26-54-26z"/>
+    <path d="M30 50v38c0 12 17 22 38 22s38-10 38-22V50"/>
+    <path d="M122 40v40"/>
+  </g>
+  <text x="200" y="218" text-anchor="middle" fill="#E2E8F0" font-family="sans-serif" font-size="14" font-weight="600" letter-spacing="1">FRESH CONSULTANT</text>
+</svg>
