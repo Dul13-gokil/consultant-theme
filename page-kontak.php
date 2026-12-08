@@ -49,9 +49,6 @@ get_header();
                     <a class="fc-btn fc-btn-outline" href="https://maps.google.com/?q=Nitikan+Jaya+Residence+Sorosutan+Umbulharjo+Yogyakarta" target="_blank" rel="noopener noreferrer">
                         <?php esc_html_e('Buka di Google Maps', 'fresh-consultant'); ?>
                     </a>
-                    <a class="fc-btn fc-btn-primary" href="<?php echo esc_url(fc_get_registration_page_url()); ?>">
-                        <?php esc_html_e('Ke Form Pendaftaran', 'fresh-consultant'); ?>
-                    </a>
                 </div>
             </div>
 
