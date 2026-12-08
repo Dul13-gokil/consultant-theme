@@ -297,6 +297,21 @@ $fc_activity_url = fc_get_page_url_by_slug('aktivitas');
             }
         });
 
+        try {
+            var pendingRaw = window.sessionStorage.getItem('fc_pending_toast');
+            if (pendingRaw) {
+                window.sessionStorage.removeItem('fc_pending_toast');
+                var pendingToast = JSON.parse(pendingRaw);
+                if (pendingToast && pendingToast.message) {
+                    var pendingType = pendingToast.type === 'error' ? 'error' : 'success';
+                    setTimeout(function () {
+                        window.fcShowToast(pendingType, pendingToast.title || '', pendingToast.message);
+                    }, 120);
+                }
+            }
+        } catch (storageErr) {
+        }
+
         var focusSearchCentered = function () {
             var searchField = document.getElementById('fc-filter-search');
             if (!searchField) {

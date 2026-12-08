@@ -36,50 +36,41 @@ add_action('after_setup_theme', 'fc_theme_setup');
 function fc_ensure_core_pages(): void {
     $pages = [
         [
-            'slug'     => 'pendaftaran',
-            'title'    => 'Pendaftaran Pelatihan',
-            'template' => 'page-pendaftaran.php',
+            'slug'  => 'pendaftaran',
+            'title' => 'Pendaftaran Pelatihan',
         ],
         [
-            'slug'     => 'tentang-kami',
-            'title'    => 'Tentang Kami',
-            'template' => 'page-tentang-kami.php',
+            'slug'  => 'tentang-kami',
+            'title' => 'Tentang Kami',
         ],
         [
-            'slug'     => 'artikel',
-            'title'    => 'Artikel',
-            'template' => 'page-artikel.php',
+            'slug'  => 'artikel',
+            'title' => 'Artikel',
         ],
         [
-            'slug'     => 'aktivitas',
-            'title'    => 'Aktivitas',
-            'template' => 'page-aktivitas.php',
+            'slug'  => 'aktivitas',
+            'title' => 'Aktivitas',
         ],
         [
-            'slug'     => 'kontak',
-            'title'    => 'Kontak',
-            'template' => 'page-kontak.php',
+            'slug'  => 'kontak',
+            'title' => 'Kontak',
         ],
     ];
 
     foreach ($pages as $page_config) {
         $existing = get_page_by_path($page_config['slug']);
         if ($existing instanceof WP_Post) {
-            update_post_meta($existing->ID, '_wp_page_template', $page_config['template']);
+            delete_post_meta($existing->ID, '_wp_page_template');
             continue;
         }
 
-        $page_id = wp_insert_post([
+        wp_insert_post([
             'post_title'   => $page_config['title'],
             'post_name'    => $page_config['slug'],
             'post_status'  => 'publish',
             'post_type'    => 'page',
             'post_content' => '',
         ]);
-
-        if (!is_wp_error($page_id) && $page_id > 0) {
-            update_post_meta($page_id, '_wp_page_template', $page_config['template']);
-        }
     }
 }
 

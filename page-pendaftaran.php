@@ -1,7 +1,4 @@
 <?php
-/*
-Template Name: Pendaftaran Pelatihan
-*/
 
 if (!defined('ABSPATH')) {
     exit;
@@ -61,6 +58,7 @@ $fc_register_img = file_exists(FC_THEME_DIR . '/assets/images/register-engineer.
                     <form id="fc-multistep-form" class="fc-form" novalidate>
                         <?php wp_nonce_field('fc_ajax_nonce', 'nonce'); ?>
                         <input type="hidden" name="tipe_form" value="multistep">
+                        <input type="text" name="fc_website_hp" value="" class="fc-sr-only" tabindex="-1" autocomplete="off" aria-hidden="true">
 
                         <fieldset class="fc-step-panel is-active" data-step="1">
                             <legend class="fc-step-heading"><?php esc_html_e('Informasi Pelatihan', 'fresh-consultant'); ?></legend>

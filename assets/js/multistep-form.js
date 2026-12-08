@@ -66,6 +66,7 @@
                 return;
             }
             judulInput.value = optBtn.getAttribute('data-value') || '';
+            clearFieldError('judul_pelatihan');
             closeJudulMenu();
             judulInput.focus();
         });
@@ -148,6 +149,17 @@
         });
     }
 
+    function clearFieldError(fieldName) {
+        var errorEl = form.querySelector('[data-error-for="' + fieldName + '"]');
+        var inputEl = form.querySelector('[name="' + fieldName + '"]');
+        if (errorEl) {
+            errorEl.textContent = '';
+        }
+        if (inputEl) {
+            inputEl.classList.remove('is-invalid');
+        }
+    }
+
     function setFieldError(fieldName, message) {
         var errorEl = form.querySelector('[data-error-for="' + fieldName + '"]');
         var inputEl = form.querySelector('[name="' + fieldName + '"]');
@@ -158,6 +170,41 @@
             inputEl.classList.add('is-invalid');
         }
     }
+
+    function isStepFieldValid(fieldName, rawValue) {
+        var val = (rawValue || '').trim();
+        if (fieldName === 'jumlah_peserta') {
+            return /^\d+$/.test(val) && parseInt(val, 10) >= 1 && parseInt(val, 10) <= 10000;
+        }
+        if (fieldName === 'email') {
+            return val !== '' && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
+        }
+        if (fieldName === 'nomor_wa') {
+            var digits = val.replace(/\D+/g, '');
+            return val !== '' && digits.length >= 9 && digits.length <= 15;
+        }
+        if (
+            fieldName === 'judul_pelatihan' ||
+            fieldName === 'nama_perusahaan' ||
+            fieldName === 'nama_lengkap'
+        ) {
+            return val !== '';
+        }
+        return true;
+    }
+
+    function handleStepFieldInput(event) {
+        var target = event.target;
+        if (!target || !target.name || !target.classList.contains('is-invalid')) {
+            return;
+        }
+        if (isStepFieldValid(target.name, target.value)) {
+            clearFieldError(target.name);
+        }
+    }
+
+    form.addEventListener('input', handleStepFieldInput);
+    form.addEventListener('change', handleStepFieldInput);
 
     function showAlert(type, message) {
         if (typeof window.fcShowToast === 'function') {
@@ -243,8 +290,8 @@
                 setFieldError('judul_pelatihan', 'Judul pelatihan wajib diisi.');
                 isValid = false;
             }
-            if (!peserta || !/^\d+$/.test(peserta) || parseInt(peserta, 10) < 1) {
-                setFieldError('jumlah_peserta', 'Jumlah peserta harus berupa angka minimal 1.');
+            if (!peserta || !/^\d+$/.test(peserta) || parseInt(peserta, 10) < 1 || parseInt(peserta, 10) > 10000) {
+                setFieldError('jumlah_peserta', 'Jumlah peserta harus berupa angka 1 hingga 10000.');
                 isValid = false;
             }
             if (!perusahaan) {
@@ -321,6 +368,7 @@
         }
 
         var originalText = submitBtn ? submitBtn.textContent : '';
+        var isRedirecting = false;
         if (submitBtn) {
             submitBtn.disabled = true;
             submitBtn.textContent = 'Mengirim pendaftaran...';
@@ -339,7 +387,23 @@
             })
             .then(function (payload) {
                 if (payload && payload.success) {
-                    showAlert('success', payload.data && payload.data.message ? payload.data.message : 'Pendaftaran berhasil dikirim.');
+                    var successMsg = payload.data && payload.data.message
+                        ? payload.data.message
+                        : 'Pendaftaran berhasil dikirim. Tim Fresh Consultant akan segera menghubungi Anda.';
+                    try {
+                        window.sessionStorage.setItem('fc_pending_toast', JSON.stringify({
+                            type: 'success',
+                            title: 'Pendaftaran Berhasil',
+                            message: successMsg
+                        }));
+                    } catch (storageErr) {
+                    }
+                    if (fcAjax.homeUrl) {
+                        isRedirecting = true;
+                        window.location.href = fcAjax.homeUrl;
+                        return;
+                    }
+                    showAlert('success', successMsg);
                     form.reset();
                     goToStep(1);
                 } else {
@@ -363,7 +427,7 @@
                 showAlert('error', 'Terjadi gangguan jaringan. Silakan coba lagi.');
             })
             .finally(function () {
-                if (submitBtn) {
+                if (!isRedirecting && submitBtn) {
                     submitBtn.disabled = false;
                     submitBtn.textContent = originalText;
                 }

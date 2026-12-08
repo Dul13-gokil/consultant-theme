@@ -239,6 +239,10 @@ function fc_save_pelatihan_meta_box(int $post_id): void {
         return;
     }
 
+    if (get_post_type($post_id) !== 'pelatihan') {
+        return;
+    }
+
     if (!current_user_can('edit_post', $post_id)) {
         return;
     }
@@ -274,7 +278,7 @@ function fc_save_pelatihan_meta_box(int $post_id): void {
         }
     }
 
-    update_post_meta($post_id, 'fc_modul_kurikulum', wp_json_encode($modul_items, JSON_UNESCAPED_UNICODE));
+    update_post_meta($post_id, 'fc_modul_kurikulum', wp_slash(wp_json_encode($modul_items, JSON_UNESCAPED_UNICODE)));
 
     $jadwal_tanggals = isset($_POST['fc_jadwal_tanggal']) && is_array($_POST['fc_jadwal_tanggal']) ? wp_unslash($_POST['fc_jadwal_tanggal']) : [];
     $jadwal_waktus   = isset($_POST['fc_jadwal_waktu']) && is_array($_POST['fc_jadwal_waktu']) ? wp_unslash($_POST['fc_jadwal_waktu']) : [];
@@ -295,7 +299,7 @@ function fc_save_pelatihan_meta_box(int $post_id): void {
         }
     }
 
-    update_post_meta($post_id, 'fc_jadwal_tersedia', wp_json_encode($jadwal_items, JSON_UNESCAPED_UNICODE));
+    update_post_meta($post_id, 'fc_jadwal_tersedia', wp_slash(wp_json_encode($jadwal_items, JSON_UNESCAPED_UNICODE)));
 }
 add_action('save_post_pelatihan', 'fc_save_pelatihan_meta_box');
 

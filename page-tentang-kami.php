@@ -1,7 +1,4 @@
 <?php
-/*
-Template Name: Tentang Kami
-*/
 
 if (!defined('ABSPATH')) {
     exit;

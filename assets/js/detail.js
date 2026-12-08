@@ -76,6 +76,17 @@
         });
     }
 
+    function clearFieldError(fieldName) {
+        var errorEl = quickForm.querySelector('[data-error-for="' + fieldName + '"]');
+        var inputEl = quickForm.querySelector('[name="' + fieldName + '"]');
+        if (errorEl) {
+            errorEl.textContent = '';
+        }
+        if (inputEl) {
+            inputEl.classList.remove('is-invalid');
+        }
+    }
+
     function setFieldError(fieldName, message) {
         var errorEl = quickForm.querySelector('[data-error-for="' + fieldName + '"]');
         var inputEl = quickForm.querySelector('[name="' + fieldName + '"]');
@@ -86,6 +97,39 @@
             inputEl.classList.add('is-invalid');
         }
     }
+
+    function isQuickFieldValid(fieldName, rawValue) {
+        var val = (rawValue || '').trim();
+        if (fieldName === 'email') {
+            return val !== '' && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
+        }
+        if (fieldName === 'nomor_wa') {
+            var digits = val.replace(/\D+/g, '');
+            return val !== '' && digits.length >= 9 && digits.length <= 15;
+        }
+        if (
+            fieldName === 'nama_lengkap' ||
+            fieldName === 'nama_perusahaan' ||
+            fieldName === 'judul_pelatihan' ||
+            fieldName === 'pesan'
+        ) {
+            return val !== '';
+        }
+        return true;
+    }
+
+    function handleQuickFieldInput(event) {
+        var target = event.target;
+        if (!target || !target.name || !target.classList.contains('is-invalid')) {
+            return;
+        }
+        if (isQuickFieldValid(target.name, target.value)) {
+            clearFieldError(target.name);
+        }
+    }
+
+    quickForm.addEventListener('input', handleQuickFieldInput);
+    quickForm.addEventListener('change', handleQuickFieldInput);
 
     function showAlert(type, message) {
         if (typeof window.fcShowToast === 'function') {

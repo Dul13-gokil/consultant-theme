@@ -1,7 +1,4 @@
 <?php
-/*
-Template Name: Kontak
-*/
 
 if (!defined('ABSPATH')) {
     exit;
@@ -62,6 +59,7 @@ get_header();
                     <input type="hidden" name="pelatihan_id" value="0">
                     <input type="hidden" name="tipe_form" value="quick_sidebar">
                     <input type="hidden" name="sumber_info" value="Halaman Kontak">
+                    <input type="text" name="fc_website_hp" value="" class="fc-sr-only" tabindex="-1" autocomplete="off" aria-hidden="true">
 
                     <div class="fc-field">
                         <label for="fc_qs_nama_lengkap" class="fc-label">

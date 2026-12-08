@@ -19,6 +19,7 @@ $fc_title   = $fc_post_id > 0 ? get_the_title($fc_post_id) : '';
         <input type="hidden" name="pelatihan_id" value="<?php echo esc_attr((string) $fc_post_id); ?>">
         <input type="hidden" name="tipe_form" value="quick_sidebar">
         <input type="hidden" name="sumber_info" value="Website Detail Pelatihan">
+        <input type="text" name="fc_website_hp" value="" class="fc-sr-only" tabindex="-1" autocomplete="off" aria-hidden="true">
 
         <div class="fc-field">
             <label for="fc_qs_nama_lengkap" class="fc-label">

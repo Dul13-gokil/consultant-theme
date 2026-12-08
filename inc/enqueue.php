@@ -7,6 +7,7 @@ if (!defined('ABSPATH')) {
 function fc_get_localized_ajax_data(): array {
     return [
         'ajaxUrl'        => admin_url('admin-ajax.php'),
+        'homeUrl'        => home_url('/'),
         'nonce'          => wp_create_nonce('fc_ajax_nonce'),
         'filterAction'   => 'fc_filter_pelatihan',
         'registerAction' => 'fc_submit_registration',

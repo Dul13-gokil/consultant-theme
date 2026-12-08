@@ -9,6 +9,7 @@ define('FC_THEME_DIR', get_template_directory());
 define('FC_THEME_URI', get_template_directory_uri());
 
 $fc_inc_files = [
+    'inc/security.php',
     'inc/theme-setup.php',
     'inc/enqueue.php',
     'inc/post-types.php',

@@ -1,7 +1,4 @@
 <?php
-/*
-Template Name: Artikel
-*/
 
 if (!defined('ABSPATH')) {
     exit;

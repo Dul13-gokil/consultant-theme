@@ -1,7 +1,4 @@
 <?php
-/*
-Template Name: Aktivitas
-*/
 
 if (!defined('ABSPATH')) {
     exit;

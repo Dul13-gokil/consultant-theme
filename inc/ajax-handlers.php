@@ -187,20 +187,26 @@ function fc_query_pelatihan_section(array $filters, string $sertifikasi_slug, in
 }
 
 function fc_handle_filter_pelatihan(): void {
+    if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+        wp_send_json_error([
+            'message' => __('Metode permintaan tidak diizinkan.', 'fresh-consultant'),
+        ], 405);
+    }
+
     check_ajax_referer('fc_ajax_nonce', 'nonce');
 
     $filters = [
-        'search'      => isset($_REQUEST['search']) ? sanitize_text_field(wp_unslash($_REQUEST['search'])) : '',
-        'kategori'    => isset($_REQUEST['kategori']) ? sanitize_title(wp_unslash($_REQUEST['kategori'])) : '',
-        'metode'      => isset($_REQUEST['metode']) ? sanitize_title(wp_unslash($_REQUEST['metode'])) : '',
-        'sertifikasi' => isset($_REQUEST['sertifikasi']) ? sanitize_title(wp_unslash($_REQUEST['sertifikasi'])) : '',
-        'lokasi'      => isset($_REQUEST['lokasi']) ? sanitize_title(wp_unslash($_REQUEST['lokasi'])) : '',
-        'orderby'     => isset($_REQUEST['orderby']) ? sanitize_key(wp_unslash($_REQUEST['orderby'])) : 'terbaru',
+        'search'      => isset($_POST['search']) ? mb_substr(sanitize_text_field(wp_unslash($_POST['search'])), 0, 120) : '',
+        'kategori'    => isset($_POST['kategori']) ? sanitize_title(wp_unslash($_POST['kategori'])) : '',
+        'metode'      => isset($_POST['metode']) ? sanitize_title(wp_unslash($_POST['metode'])) : '',
+        'sertifikasi' => isset($_POST['sertifikasi']) ? sanitize_title(wp_unslash($_POST['sertifikasi'])) : '',
+        'lokasi'      => isset($_POST['lokasi']) ? sanitize_title(wp_unslash($_POST['lokasi'])) : '',
+        'orderby'     => isset($_POST['orderby']) ? sanitize_key(wp_unslash($_POST['orderby'])) : 'terbaru',
     ];
 
-    $paged_sertifikasi     = isset($_REQUEST['paged_sertifikasi']) ? max(1, absint($_REQUEST['paged_sertifikasi'])) : 1;
-    $paged_non_sertifikasi = isset($_REQUEST['paged_non_sertifikasi']) ? max(1, absint($_REQUEST['paged_non_sertifikasi'])) : 1;
-    $per_page              = isset($_REQUEST['per_page']) ? max(1, min(24, absint($_REQUEST['per_page']))) : 6;
+    $paged_sertifikasi     = isset($_POST['paged_sertifikasi']) ? max(1, absint($_POST['paged_sertifikasi'])) : 1;
+    $paged_non_sertifikasi = isset($_POST['paged_non_sertifikasi']) ? max(1, absint($_POST['paged_non_sertifikasi'])) : 1;
+    $per_page              = isset($_POST['per_page']) ? max(1, min(24, absint($_POST['per_page']))) : 6;
 
     $empty_hidden_section = [
         'visible'      => false,
@@ -243,8 +249,8 @@ function fc_validate_registration_payload(array $payload): array {
     }
 
     if ($tipe_form === 'multistep') {
-        if ($payload['jumlah_peserta_raw'] === '' || !ctype_digit($payload['jumlah_peserta_raw']) || (int) $payload['jumlah_peserta_raw'] < 1) {
-            $errors['jumlah_peserta'] = __('Jumlah peserta harus berupa angka minimal 1.', 'fresh-consultant');
+        if ($payload['jumlah_peserta_raw'] === '' || !ctype_digit($payload['jumlah_peserta_raw']) || (int) $payload['jumlah_peserta_raw'] < 1 || (int) $payload['jumlah_peserta_raw'] > 10000) {
+            $errors['jumlah_peserta'] = __('Jumlah peserta harus berupa angka antara 1 hingga 10.000.', 'fresh-consultant');
         }
     }
 
@@ -277,15 +283,38 @@ function fc_validate_registration_payload(array $payload): array {
 }
 
 function fc_handle_submit_registration(): void {
+    if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+        wp_send_json_error([
+            'message' => __('Metode permintaan tidak diizinkan.', 'fresh-consultant'),
+        ], 405);
+    }
+
     check_ajax_referer('fc_ajax_nonce', 'nonce');
 
-    $pelatihan_id    = isset($_POST['pelatihan_id']) ? absint($_POST['pelatihan_id']) : 0;
-    $judul_pelatihan = isset($_POST['judul_pelatihan']) ? sanitize_text_field(wp_unslash($_POST['judul_pelatihan'])) : '';
+    $honeypot = isset($_POST['fc_website_hp']) ? trim((string) wp_unslash($_POST['fc_website_hp'])) : '';
+    if ($honeypot !== '') {
+        wp_send_json_error([
+            'message' => __('Permintaan tidak valid.', 'fresh-consultant'),
+        ], 400);
+    }
 
-    if ($judul_pelatihan === '' && $pelatihan_id > 0) {
+    if (function_exists('fc_check_registration_rate_limit') && !fc_check_registration_rate_limit(5, 600)) {
+        wp_send_json_error([
+            'message' => __('Terlalu banyak percobaan pengiriman. Silakan tunggu beberapa menit lalu coba lagi.', 'fresh-consultant'),
+        ], 429);
+    }
+
+    $pelatihan_id    = isset($_POST['pelatihan_id']) ? absint($_POST['pelatihan_id']) : 0;
+    $judul_pelatihan = isset($_POST['judul_pelatihan']) ? mb_substr(sanitize_text_field(wp_unslash($_POST['judul_pelatihan'])), 0, 200) : '';
+
+    if ($pelatihan_id > 0) {
         $post = get_post($pelatihan_id);
-        if ($post instanceof WP_Post && $post->post_type === 'pelatihan') {
-            $judul_pelatihan = $post->post_title;
+        if ($post instanceof WP_Post && $post->post_type === 'pelatihan' && $post->post_status === 'publish') {
+            if ($judul_pelatihan === '') {
+                $judul_pelatihan = $post->post_title;
+            }
+        } else {
+            $pelatihan_id = 0;
         }
     }
 
@@ -296,13 +325,13 @@ function fc_handle_submit_registration(): void {
         'pelatihan_id'       => $pelatihan_id,
         'judul_pelatihan'    => $judul_pelatihan,
         'jumlah_peserta_raw' => $jumlah_peserta_raw,
-        'jumlah_peserta'     => $jumlah_peserta_raw !== '' ? max(1, absint($jumlah_peserta_raw)) : 1,
-        'nama_lengkap'       => isset($_POST['nama_lengkap']) ? sanitize_text_field(wp_unslash($_POST['nama_lengkap'])) : '',
-        'nama_perusahaan'    => isset($_POST['nama_perusahaan']) ? sanitize_text_field(wp_unslash($_POST['nama_perusahaan'])) : '',
-        'email'              => isset($_POST['email']) ? sanitize_email(wp_unslash($_POST['email'])) : '',
-        'nomor_wa'           => isset($_POST['nomor_wa']) ? sanitize_text_field(wp_unslash($_POST['nomor_wa'])) : '',
-        'sumber_info'        => isset($_POST['sumber_info']) ? sanitize_text_field(wp_unslash($_POST['sumber_info'])) : '',
-        'pesan'              => isset($_POST['pesan']) ? sanitize_textarea_field(wp_unslash($_POST['pesan'])) : '',
+        'jumlah_peserta'     => $jumlah_peserta_raw !== '' ? max(1, min(10000, absint($jumlah_peserta_raw))) : 1,
+        'nama_lengkap'       => isset($_POST['nama_lengkap']) ? mb_substr(sanitize_text_field(wp_unslash($_POST['nama_lengkap'])), 0, 120) : '',
+        'nama_perusahaan'    => isset($_POST['nama_perusahaan']) ? mb_substr(sanitize_text_field(wp_unslash($_POST['nama_perusahaan'])), 0, 150) : '',
+        'email'              => isset($_POST['email']) ? mb_substr(sanitize_email(wp_unslash($_POST['email'])), 0, 150) : '',
+        'nomor_wa'           => isset($_POST['nomor_wa']) ? mb_substr(sanitize_text_field(wp_unslash($_POST['nomor_wa'])), 0, 30) : '',
+        'sumber_info'        => isset($_POST['sumber_info']) ? mb_substr(sanitize_text_field(wp_unslash($_POST['sumber_info'])), 0, 120) : '',
+        'pesan'              => isset($_POST['pesan']) ? mb_substr(sanitize_textarea_field(wp_unslash($_POST['pesan'])), 0, 2000) : '',
         'tipe_form'          => $tipe_form,
     ];
 
