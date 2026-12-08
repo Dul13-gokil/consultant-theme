@@ -17,6 +17,9 @@ $fc_all_trainings = get_posts([
     'orderby'        => 'title',
     'order'          => 'ASC',
 ]);
+$fc_register_img = file_exists(FC_THEME_DIR . '/assets/images/register-engineer.jpg')
+    ? FC_THEME_URI . '/assets/images/register-engineer.jpg'
+    : FC_THEME_URI . '/assets/images/register-visual.svg';
 ?>
 <main id="fc-main-content" class="fc-main fc-register-main">
     <section class="fc-register-section">
@@ -26,15 +29,15 @@ $fc_all_trainings = get_posts([
                     <div class="fc-register-aside-copy">
                         <h1 class="fc-register-aside-title"><?php esc_html_e('Pendaftaran Pelatihan', 'fresh-consultant'); ?></h1>
                         <p class="fc-register-aside-subtitle">
-                            <?php esc_html_e('Lengkapi data secara bertahap agar tim kami dapat menyiapkan jadwal dan penawaran terbaik untuk perusahaan Anda.', 'fresh-consultant'); ?>
+                            <?php esc_html_e('Lengkapi data secara bertahap', 'fresh-consultant'); ?>
                         </p>
                     </div>
                     <img
                         class="fc-register-visual"
-                        src="<?php echo esc_url(FC_THEME_URI . '/assets/images/register-visual.svg'); ?>"
+                        src="<?php echo esc_url($fc_register_img); ?>"
                         alt=""
                         width="360"
-                        height="320"
+                        height="360"
                         fetchpriority="high"
                     >
                 </div>
@@ -120,7 +123,8 @@ $fc_all_trainings = get_posts([
 
                             <div class="fc-step-actions fc-step-actions-end">
                                 <button type="button" class="fc-btn fc-btn-primary fc-next-step">
-                                    <?php esc_html_e('Selanjutnya', 'fresh-consultant'); ?>
+                                    <span><?php esc_html_e('Selanjutnya', 'fresh-consultant'); ?></span>
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
                                 </button>
                             </div>
                         </fieldset>

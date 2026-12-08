@@ -17,15 +17,18 @@ $fc_initial_filters = [
 
 $fc_sertifikasi     = fc_query_pelatihan_section($fc_initial_filters, 'sertifikasi', 1, 6);
 $fc_non_sertifikasi = fc_query_pelatihan_section($fc_initial_filters, 'non-sertifikasi', 1, 6);
+$fc_hero_image      = file_exists(FC_THEME_DIR . '/assets/images/hero-pelatihan.jpg')
+    ? FC_THEME_URI . '/assets/images/hero-pelatihan.jpg'
+    : FC_THEME_URI . '/assets/images/hero-pelatihan.svg';
 ?>
 <main id="fc-main-content" class="fc-main">
     <section class="fc-hero">
         <img
             class="fc-hero-bg"
-            src="<?php echo esc_url(FC_THEME_URI . '/assets/images/hero-pelatihan.svg'); ?>"
+            src="<?php echo esc_url($fc_hero_image); ?>"
             alt=""
             width="1440"
-            height="420"
+            height="650"
             fetchpriority="high"
         >
         <div class="fc-hero-scrim" aria-hidden="true"></div>
@@ -43,9 +46,6 @@ $fc_non_sertifikasi = fc_query_pelatihan_section($fc_initial_filters, 'non-serti
         <div class="fc-container">
             <div class="fc-section-header">
                 <h2 id="fc-heading-sertifikasi" class="fc-section-title"><?php esc_html_e('Sertifikasi', 'fresh-consultant'); ?></h2>
-                <span id="fc-count-sertifikasi" class="fc-section-count">
-                    <?php echo esc_html(sprintf(__('%d Program', 'fresh-consultant'), $fc_sertifikasi['found_posts'])); ?>
-                </span>
             </div>
             <div id="fc-grid-sertifikasi" class="fc-card-grid">
                 <?php echo $fc_sertifikasi['html']; ?>
@@ -60,9 +60,6 @@ $fc_non_sertifikasi = fc_query_pelatihan_section($fc_initial_filters, 'non-serti
         <div class="fc-container">
             <div class="fc-section-header">
                 <h2 id="fc-heading-non-sertifikasi" class="fc-section-title"><?php esc_html_e('Non Sertifikasi', 'fresh-consultant'); ?></h2>
-                <span id="fc-count-non-sertifikasi" class="fc-section-count">
-                    <?php echo esc_html(sprintf(__('%d Program', 'fresh-consultant'), $fc_non_sertifikasi['found_posts'])); ?>
-                </span>
             </div>
             <div id="fc-grid-non-sertifikasi" class="fc-card-grid">
                 <?php echo $fc_non_sertifikasi['html']; ?>

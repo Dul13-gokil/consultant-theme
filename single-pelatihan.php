@@ -25,7 +25,10 @@ while (have_posts()) :
     $fc_jadwal_info = trim($fc_tanggal . ($fc_meta['durasi'] !== '' ? ' (' . $fc_meta['durasi'] . ')' : ''));
 
     $fc_hero_thumb = get_the_post_thumbnail_url($fc_post_id, 'fc-detail-hero');
-    $fc_hero_src   = $fc_hero_thumb ? $fc_hero_thumb : FC_THEME_URI . '/assets/images/card-placeholder.svg';
+    $fc_local_hero = file_exists(FC_THEME_DIR . '/assets/images/pelatihan-card.jpg')
+        ? FC_THEME_URI . '/assets/images/pelatihan-card.jpg'
+        : FC_THEME_URI . '/assets/images/card-placeholder.svg';
+    $fc_hero_src   = $fc_hero_thumb ? $fc_hero_thumb : $fc_local_hero;
 
     $fc_related_args = [
         'post_type'      => 'pelatihan',
@@ -65,9 +68,6 @@ while (have_posts()) :
                     <div class="fc-detail-hero-actions">
                         <a class="fc-btn fc-btn-primary" href="#fc-sidebar-register">
                             <?php esc_html_e('Daftar Pelatihan Sekarang', 'fresh-consultant'); ?>
-                        </a>
-                        <a class="fc-btn fc-btn-outline" href="<?php echo esc_url(add_query_arg('pelatihan', rawurlencode(get_the_title()), fc_get_registration_page_url())); ?>">
-                            <?php esc_html_e('Pendaftaran Korporasi', 'fresh-consultant'); ?>
                         </a>
                     </div>
                 </div>

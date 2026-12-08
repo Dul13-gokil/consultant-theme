@@ -21,8 +21,10 @@ $fc_kat_name    = (is_array($fc_kat_list) && !empty($fc_kat_list)) ? $fc_kat_lis
 $fc_lokasi_name = (is_array($fc_lokasi_list) && !empty($fc_lokasi_list)) ? $fc_lokasi_list[0]->name : '';
 $fc_tanggal     = fc_format_indonesian_date($fc_meta['tanggal_mulai']);
 $fc_thumb_url   = get_the_post_thumbnail_url($fc_post_id, 'fc-card-thumb');
-$fc_fallback    = FC_THEME_URI . '/assets/images/card-placeholder.svg';
-$fc_image_src   = $fc_thumb_url ? $fc_thumb_url : $fc_fallback;
+$fc_local_photo = file_exists(FC_THEME_DIR . '/assets/images/pelatihan-card.jpg')
+    ? FC_THEME_URI . '/assets/images/pelatihan-card.jpg'
+    : FC_THEME_URI . '/assets/images/card-placeholder.svg';
+$fc_image_src   = $fc_thumb_url ? $fc_thumb_url : $fc_local_photo;
 $fc_meta_line   = trim($fc_kat_name . ($fc_kat_name !== '' && $fc_lokasi_name !== '' ? ' | ' : '') . $fc_lokasi_name);
 ?>
 <article class="fc-card">
@@ -35,8 +37,8 @@ $fc_meta_line   = trim($fc_kat_name . ($fc_kat_name !== '' && $fc_lokasi_name !=
                 class="fc-card-thumb"
                 src="<?php echo esc_url($fc_image_src); ?>"
                 alt="<?php echo esc_attr($fc_title); ?>"
-                width="136"
-                height="102"
+                width="112"
+                height="88"
                 loading="lazy"
             >
         </div>
@@ -47,7 +49,7 @@ $fc_meta_line   = trim($fc_kat_name . ($fc_kat_name !== '' && $fc_lokasi_name !=
             <?php endif; ?>
             <?php if ($fc_tanggal !== '') : ?>
                 <p class="fc-card-date">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
                         <line x1="16" y1="2" x2="16" y2="6"></line>
                         <line x1="8" y1="2" x2="8" y2="6"></line>

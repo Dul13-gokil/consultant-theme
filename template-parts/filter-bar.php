@@ -85,7 +85,7 @@ $fc_lokasis    = get_terms(['taxonomy' => 'lokasi_pelatihan', 'hide_empty' => fa
                 <div class="fc-select-wrap">
                     <label for="fc-filter-orderby" class="fc-sr-only"><?php esc_html_e('Urutkan', 'fresh-consultant'); ?></label>
                     <select id="fc-filter-orderby" name="orderby" class="fc-select">
-                        <option value="terbaru"><?php esc_html_e('Urutkan: Terbaru', 'fresh-consultant'); ?></option>
+                        <option value="terbaru"><?php esc_html_e('Urutkan', 'fresh-consultant'); ?></option>
                         <option value="tanggal_terdekat"><?php esc_html_e('Jadwal Terdekat', 'fresh-consultant'); ?></option>
                         <option value="judul_asc"><?php esc_html_e('Judul A - Z', 'fresh-consultant'); ?></option>
                         <option value="judul_desc"><?php esc_html_e('Judul Z - A', 'fresh-consultant'); ?></option>
