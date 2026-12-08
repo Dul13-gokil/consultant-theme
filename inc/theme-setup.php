@@ -33,6 +33,20 @@ function fc_theme_setup(): void {
 }
 add_action('after_setup_theme', 'fc_theme_setup');
 
+function fc_render_site_favicon(): void {
+    if (function_exists('has_site_icon') && has_site_icon()) {
+        return;
+    }
+
+    $favicon_url = FC_THEME_URI . '/assets/images/favicon.png?v=' . rawurlencode(FC_THEME_VERSION);
+    echo '<link rel="icon" type="image/png" sizes="256x256" href="' . esc_url($favicon_url) . '">' . "\n";
+    echo '<link rel="shortcut icon" type="image/png" href="' . esc_url($favicon_url) . '">' . "\n";
+    echo '<link rel="apple-touch-icon" href="' . esc_url($favicon_url) . '">' . "\n";
+}
+add_action('wp_head', 'fc_render_site_favicon', 5);
+add_action('admin_head', 'fc_render_site_favicon', 5);
+add_action('login_head', 'fc_render_site_favicon', 5);
+
 function fc_ensure_core_pages(): void {
     $pages = [
         [
