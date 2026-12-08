@@ -182,6 +182,68 @@ $fc_registration_url = fc_get_registration_page_url();
             window.addEventListener('resize', updateHeaderPosition, { passive: true });
         }
 
+        var focusSearchCentered = function () {
+            var searchField = document.getElementById('fc-filter-search');
+            if (!searchField) {
+                return false;
+            }
+            var searchWrap = searchField.closest('.fc-search-row') || searchField;
+            searchWrap.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            setTimeout(function () {
+                searchField.focus({ preventScroll: true });
+            }, 350);
+            return true;
+        };
+
+        var headerSearchBtn = document.querySelector('.fc-header .fc-icon-btn');
+        if (headerSearchBtn) {
+            headerSearchBtn.addEventListener('click', function (event) {
+                if (focusSearchCentered()) {
+                    event.preventDefault();
+                }
+            });
+        }
+
+        if (window.location.hash === '#fc-filter-search') {
+            setTimeout(focusSearchCentered, 180);
+        }
+
+        var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!prefersReduced && 'IntersectionObserver' in window) {
+            document.documentElement.classList.add('fc-anim-ready');
+            var revealTargets = Array.prototype.slice.call(document.querySelectorAll(
+                '.fc-hero-content, .fc-filter-form, .fc-section-header, .fc-card, .fc-pagination-wrap, .fc-detail-hero-copy, .fc-detail-hero-media, .fc-info-bar-grid, .fc-detail-section, .fc-sidebar-card, .fc-register-shell, .fc-footer-grid'
+            ));
+
+            revealTargets.forEach(function (el) {
+                el.classList.add('fc-reveal');
+                if (el.classList.contains('fc-card')) {
+                    var parent = el.parentElement;
+                    if (parent) {
+                        var siblings = Array.prototype.slice.call(parent.querySelectorAll('.fc-card'));
+                        var idx = siblings.indexOf(el);
+                        if (idx >= 0) {
+                            el.style.transitionDelay = ((idx % 3) * 70) + 'ms';
+                        }
+                    }
+                }
+            });
+
+            var revealObserver = new IntersectionObserver(function (entries, observer) {
+                entries.forEach(function (entry) {
+                    if (!entry.isIntersecting) {
+                        return;
+                    }
+                    entry.target.classList.add('is-revealed');
+                    observer.unobserve(entry.target);
+                });
+            }, { threshold: 0.08, rootMargin: '0px 0px -32px 0px' });
+
+            revealTargets.forEach(function (el) {
+                revealObserver.observe(el);
+            });
+        }
+
         document.addEventListener('keydown', function (event) {
             if (event.key === 'Escape') {
                 if (submenu && !submenu.hidden) {

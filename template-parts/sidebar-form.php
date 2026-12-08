@@ -56,7 +56,15 @@ $fc_title   = $fc_post_id > 0 ? get_the_title($fc_post_id) : '';
             <label for="fc_qs_judul_pelatihan" class="fc-label">
                 <?php esc_html_e('Judul Pelatihan', 'fresh-consultant'); ?> <span class="fc-required" aria-hidden="true">*</span>
             </label>
-            <input type="text" id="fc_qs_judul_pelatihan" name="judul_pelatihan" class="fc-input" value="<?php echo esc_attr($fc_title); ?>" placeholder="<?php esc_attr_e('Masukkan judul pelatihan', 'fresh-consultant'); ?>" required>
+            <div class="fc-input-locked-wrap">
+                <input type="text" id="fc_qs_judul_pelatihan" name="judul_pelatihan" class="fc-input fc-input-locked" value="<?php echo esc_attr($fc_title); ?>" readonly aria-readonly="true" required>
+                <span class="fc-input-lock-icon" aria-hidden="true" title="<?php esc_attr_e('Pelatihan terkunci sesuai halaman ini', 'fresh-consultant'); ?>">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                    </svg>
+                </span>
+            </div>
             <span class="fc-field-error" data-error-for="judul_pelatihan"></span>
         </div>
 
